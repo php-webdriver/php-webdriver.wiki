@@ -1,1 +1,0 @@
-[Release Notes](https://github.com/facebook/php-webdriver/wiki/Release-Notes)
