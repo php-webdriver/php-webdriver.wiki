@@ -24,6 +24,8 @@ You can specify a Firefox profile by doing the following steps:
 
 Profile does not need to exist at target machine, as we basically upload profile from client to the server to use.
 
+For base64 encoding and zipping up the profile, can use code from here: http://stackoverflow.com/questions/10559728/uploading-files-remotely-on-selenium-webdriver-via-php
+
 ***References:***
 
 http://stackoverflow.com/questions/7328494/selenium2-firefox-use-the-default-profile
@@ -31,6 +33,8 @@ http://stackoverflow.com/questions/7328494/selenium2-firefox-use-the-default-pro
 http://groups.google.com/group/webdriver/browse_thread/thread/ebde7fe7986e1f6e/865a7f4c864b6630?lnk=gst&q=profile+jsonwire#865a7f4c864b6630
 
 http://groups.google.com/group/webdriver/browse_thread/thread/ebde7fe7986e1f6e/865a7f4c864b6630?lnk=gst&q=David#865a7f4c864b6630
+
+http://stackoverflow.com/questions/10559728/uploading-files-remotely-on-selenium-webdriver-via-php
 
 ## [Internet Explorer](http://code.google.com/p/selenium/wiki/InternetExplorerDriver)
     $web_driver = new WebDriver();
