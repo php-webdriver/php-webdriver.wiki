@@ -40,3 +40,10 @@ http://stackoverflow.com/questions/10559728/uploading-files-remotely-on-selenium
     $web_driver = new WebDriver();
     $session = $web_driver->session('internet explorer');
     //can also pass desired capabilities array like with HTMLUnit
+
+## Connecting to SauceLabs
+    //refer to specific browsers above in terms of desired capabilities as well, but here's an example:
+    $wd_host = 'http://your-username-string:your-access-key-string@ondemand.saucelabs.com:80/wd/hub';
+    $web_driver = new WebDriver($wd_host);
+    $session = $web_driver->session('firefox',array('name' => 'Facebook php-webdriver demo on SauceLabs', 'version' => '3.6'));
+    //and that's it to connect...
