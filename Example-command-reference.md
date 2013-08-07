@@ -21,6 +21,27 @@ If a text field already has a non-empty value and you want to update that field,
 
     $driver->findElement(WebDriverBy::id("element id"))->clear();
 
+## Alerts, confirmations and prompts
+
+### Alerts
+
+    $driver->switchTo()->alert()->dismiss(); // dismiss
+    $driver->switchTo()->alert()->getText(); // get alert text, works for confirmations and prompts
+
+### Confirmations
+
+    $driver->switchTo()->alert()->accept(); // accept
+    $driver->switchTo()->alert()->dismiss(); // dismiss
+
+### Prompts
+
+    $driver->switchTo()->alert()->sendKeys('Test'); // enter text
+    $driver->switchTo()->alert()->accept(); // submit
+
+    $driver->switchTo()->alert()->dismiss(); // dismiss
+
+
+
 # [IMPORTANT] Everything under this line is not up-to-dated #
 
 ### Sending native keypress OR pressing non-text key
