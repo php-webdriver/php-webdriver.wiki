@@ -11,6 +11,7 @@ For this example, I will show you how to use JAVA to prompt the user from PHP fo
 1. Open Netbeans and create a new Java Application
 2. Paste the following codes:
 
+```
     package captcha;
 
     import java.awt.image.BufferedImage;
@@ -43,18 +44,22 @@ For this example, I will show you how to use JAVA to prompt the user from PHP fo
             }
         }
     }
+```
 
 3. Compile the above application and you should get a file called Captcha.jar
 4. Copy the Captcha.jar file to the directory where you are executing your PHP script
 
 ## Asking and Waiting for User Input from PHP
 
+```
     public function MyPHPFunction(){
+
         $screenshot_directory = "./tmp/myfile.png";
         $this->driver->takeScreenshot($screenshot_directory);
         ...
         $captcha_value = system("java -jar Captcha.jar $screenshot_directory");
         $this->driver->findElement(WebDriverBy::xpath("//input[@id='captcha']")).sendKeys($captcha_value);
-    }
 
+    }
+```
 Feel free to customize the Captcha.java file to suit your needs.
