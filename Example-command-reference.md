@@ -40,7 +40,11 @@ If a text field already has a non-empty value and you want to update that field,
 
     $driver->switchTo()->alert()->dismiss(); // dismiss
 
+## Windows
 
+### Maximize the browser window
+
+    $driver->manage()->window()->maximum();
 
 # [IMPORTANT] Everything under this line is not up-to-dated #
 
