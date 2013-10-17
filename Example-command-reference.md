@@ -179,3 +179,19 @@ See project home page or the readme file for examples
 
 	// Do element queries as normal
 	var_dump($session->element('id', "bottom]")->displayed());
+
+### Switch Frame With the updated bindings
+
+        //Find an iframe
+        $iframe = $session->findElement(WebDriverBy::tagName('iframe));
+
+        //Get the iframe id
+        $frameId = $iframe->getAttribute('id');
+
+        //Switch the driver to the iframe
+        $session->switchTo()->frame($frameId);
+        
+        <Do whatever you needed to do in the i-frame (click a link, for me)>
+
+        //Go back to the main document
+        $session->switchTo()->defaultContent(); 
