@@ -44,7 +44,9 @@ If a text field already has a non-empty value and you want to update that field,
 
 ### Maximize the browser window
 
-    $driver->manage()->window()->maximum();
+    // $driver->manage()->window()->maximum(); // old
+    // Use instead
+    $driver->manage()->window()->maximize();
 
 # [IMPORTANT] Everything under this line is not up-to-dated #
 
