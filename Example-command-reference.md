@@ -10,7 +10,7 @@ Here is my attempt at helping others learn to use this binding. Others out there
 
 ### Clicking an element (link, checkbox, etc.)
     //POST w/ empty data to click command.  using just click() may work for you too.
-    $driver->findElement(WebDriverBy::id('signin'))->click("");
+    $driver->findElement(WebDriverBy::id('signin'))->click();
 
 ### Typing into text field
     $driver->findElement(WebDriverBy::id("element id"))->sendKeys("I want to send this");
