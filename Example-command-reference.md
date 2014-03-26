@@ -20,6 +20,15 @@ If a text field already has a non-empty value and you want to update that field,
 
     $driver->findElement(WebDriverBy::id("element id"))->clear();
 
+### How to check if an element is visible
+
+```
+$element = $driver->findElement(WebDriverBy::id('element id'));
+if ($element->isDisplayed()) {
+    // do something...
+}
+```
+
 ## Alerts, confirmations and prompts
 
 ### Alerts
