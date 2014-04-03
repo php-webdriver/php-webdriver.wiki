@@ -8,6 +8,12 @@ Here is my attempt at helping others learn to use this binding. Others out there
 ### Getting text of an element
     $result = $driver->findElement(WebDriverBy::id('signin'))->getText();
 
+### Triggering MouseOver Events
+```
+$element = $driver->findElement(WebDriverBy::id('some_id'));
+$driver->getMouse()->mouseMove( $element->getCoordinates() );
+```
+
 ### Clicking an element (link, checkbox, etc.)
     $driver->findElement(WebDriverBy::id('signin'))->click();
 
