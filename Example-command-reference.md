@@ -105,10 +105,7 @@ Remember that the script you run is implicitly inserted into an anonymous javasc
 That means if you want to access global variables, you have to use the full name of the variable,
 for example `window.document`
 
-    $sScriptResult = $session->execute(array(
-      'script' => 'return window.document.location.hostname',
-      'args' => array(),
-    ));
+    $sScriptResult = $session->executeScript('return window.document.location.hostname',array());
 
 `$sScriptResult` now holds the value of the current document hostname
 
@@ -124,10 +121,7 @@ Similar to synchronous script, the async script is wrapped in an anonymous funct
 
 #### Simple example
 
-    $sResult = $session->execute_async(array(
-      'script' => 'arguments[arguments.length-1]("done");',
-      'args' => array(),
-    ));
+    $sResult = $session->executeAsyncScript('arguments[arguments.length-1]("done");', array());
 
 `$sResult` == "done"
 
@@ -154,10 +148,7 @@ calling php-webdriver code with the value `"done"`.
     nIntervalId = window.setInterval( checkDone, 50 ); // start polling
     END_JAVASCRIPT;
 
-    $sResult = $session->execute_async(array(
-      'script' => $sJavascript,
-      'args' => array(),
-    ));
+    $sResult = $session->executeAsyncScript($sJavascript,array());
 
 `$sResult` == "done"
 
