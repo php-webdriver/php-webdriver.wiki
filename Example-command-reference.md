@@ -62,41 +62,6 @@ if ($element->isDisplayed()) {
     // Use instead
     $driver->manage()->window()->maximize();
 
-# [IMPORTANT] Everything under this line is not up-to-dated #
-
-### Sending native keypress OR pressing non-text key
-
-TBD - how to do this? Can refer to [JSONWireProtocol](http://code.google.com/p/selenium/wiki/JsonWireProtocol#/session/:sessionId/element/:id/value), but how to send the keycode?
-
-### Get attribute of an element
-
-    $attr = $session->element('id','signin')->attribute('maxlength');
-
-### Get value of an input element
-
-    // no direct method to call like $element->value(); since that is not in the protocol
-    $element->attribute("value");
-
-### Take a screenshot
-
-    $imgData = base64_decode($session->screenshot());
-    file_put_contents('screenshot.png', $imgData);
-
-### Drag And Drop
-
-#### Drag and Drop from one element to another
-
-    //this requires a sequence of steps as follows:
-    //1st find the source and target/destination elements to use as reference to do the drag and drop
-    $from = $session->element('xpath',"//div[@class='here']");
-    $to = $session->element('id','there');
-    //now perform drag and drop
-    $session->moveto(array('element' => $from->getID())); //move to source location, using reference to source element
-    $session->buttondown(""); //click mouse to start drag, defaults to left mouse button
-    $session->moveto(array('element' => $to->getID())); //move to target location, using reference to target element
-    $session->buttonup(""); //release mouse to complete drag and drop operation
-    //it may be worthwhile to encapsulate these steps into a function called draganddrop($src,$target), etc.
-
 ## Executing JavaScript
 
 ### Synchronous script execution
@@ -151,6 +116,42 @@ calling php-webdriver code with the value `"done"`.
     $sResult = $session->executeAsyncScript($sJavascript,array());
 
 `$sResult` == "done"
+
+
+# [IMPORTANT] Everything under this line is not up-to-dated #
+
+### Sending native keypress OR pressing non-text key
+
+TBD - how to do this? Can refer to [JSONWireProtocol](http://code.google.com/p/selenium/wiki/JsonWireProtocol#/session/:sessionId/element/:id/value), but how to send the keycode?
+
+### Get attribute of an element
+
+    $attr = $session->element('id','signin')->attribute('maxlength');
+
+### Get value of an input element
+
+    // no direct method to call like $element->value(); since that is not in the protocol
+    $element->attribute("value");
+
+### Take a screenshot
+
+    $imgData = base64_decode($session->screenshot());
+    file_put_contents('screenshot.png', $imgData);
+
+### Drag And Drop
+
+#### Drag and Drop from one element to another
+
+    //this requires a sequence of steps as follows:
+    //1st find the source and target/destination elements to use as reference to do the drag and drop
+    $from = $session->element('xpath',"//div[@class='here']");
+    $to = $session->element('id','there');
+    //now perform drag and drop
+    $session->moveto(array('element' => $from->getID())); //move to source location, using reference to source element
+    $session->buttondown(""); //click mouse to start drag, defaults to left mouse button
+    $session->moveto(array('element' => $to->getID())); //move to target location, using reference to target element
+    $session->buttonup(""); //release mouse to complete drag and drop operation
+    //it may be worthwhile to encapsulate these steps into a function called draganddrop($src,$target), etc.
 
 ## Window handling
 
