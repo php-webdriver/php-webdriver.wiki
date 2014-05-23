@@ -7,6 +7,12 @@ ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You
     // Setting the binary is optional. 
     $options->setBinary('/home/php-webdirver/chrome/my_chrome_binary');
 
+### Arguments
+    // optional
+    $options->addArguments(array(
+      '--window-size=571,428',
+    ));
+
 ### Launch with Chrome extensions
     // Setting extensions is also optional
     $options->addExtensions(array(
