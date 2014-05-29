@@ -6,8 +6,8 @@ FirefoxProfile is the class managing the firefox profile. You can find more deta
     $profile = new FirefoxProfile();
 
 ### Set Preferences
-   // Let's set the start up home page to github.com/facebook/php-webdriver !
-   $profile->setPreference(
+    // Let's set the start up home page to github.com/facebook/php-webdriver !
+    $profile->setPreference(
       'browser.startup.homepage',
       'https://github.com/facebook/php-webdriver/'
     );
