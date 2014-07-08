@@ -4,5 +4,5 @@ After downloading the chrome driver, we can start chrome without the selenium st
 ```
 <?php
   putenv("webdriver.chrome.driver=/path/to/chromedriver");
-  $driver = ChromeDriver::create();
+  $driver = ChromeDriver::start();
 ```
