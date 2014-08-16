@@ -26,6 +26,7 @@ If a text field already has a non-empty value and you want to update that field,
 
     $driver->findElement(WebDriverBy::id("element id"))->clear();
 
+This also works for editable divs.
 ### How to check if an element is visible
 
 ```
