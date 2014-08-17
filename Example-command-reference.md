@@ -36,6 +36,14 @@ if ($element->isDisplayed()) {
 }
 ```
 
+### How to reload the page
+
+```
+$driver->navigate()->refresh();
+```
+
+The other option is to run a Javascript snippet (scroll down to see how to do this). More methods related to navigation can be found [here](https://github.com/facebook/php-webdriver/blob/0b7141daf1dcad189b2de61ca2489e4b29e8b1ad/lib/WebDriverNavigation.php).
+
 ## Alerts, confirmations and prompts
 
 ### Alerts
