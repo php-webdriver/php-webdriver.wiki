@@ -9,3 +9,5 @@ Example for an HTTP and SSL proxy
     $driver = RemoteWebDriver::create($wd_host, $capabilities);
 
 See https://code.google.com/p/selenium/wiki/DesiredCapabilities#Proxy_JSON_Object for more options.
+
+To use a proxy with a basic authentication for Chrome/Chromium, you need tu use a plugin. Details https://github.com/RobinDev/Selenium-Chrome-HTTP-Private-Proxy
