@@ -6,6 +6,6 @@ Example for an HTTP and SSL proxy
     $capabilities = array(WebDriverCapabilityType::BROWSER_NAME => 'firefox',  
                           WebDriverCapabilityType::PROXY => array('proxyType' => 'manual',  
                           'httpProxy' => '127.0.0.1:2043', 'sslProxy' => '127.0.0.1:2043'));  
-    $driver = new RemoteWebDriver($wd_host, $capabilities);
+    $driver = RemoteWebDriver::create($wd_host, $capabilities);
 
 See https://code.google.com/p/selenium/wiki/DesiredCapabilities#Proxy_JSON_Object for more options.
