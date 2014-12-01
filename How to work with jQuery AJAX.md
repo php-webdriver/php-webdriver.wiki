@@ -1,8 +1,8 @@
 ```php
-$submitButton = $driver->findElement(\WebDriverBy::id('Submit'));
+$submitButton = $driver->findElement(WebDriverBy::id('Submit'));
 $submitButton->click();
 waitForAjax($driver);
-$anotherButton = $driver->findElement(webdriverby::id('secondButton'));
+$anotherButton = $driver->findElement(WebDriverBy::id('secondButton'));
 ```
 
 * Where waitForAjax method is defined as
