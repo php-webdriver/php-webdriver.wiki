@@ -70,7 +70,7 @@ $driver->switchTo()->window(
 
 ## Frame, iframe
 
-WebDriver can only access one frame or iframe. Many **Facebook Platform Plugins** are rendered as an iframe element. In order to interact with them, switch to that frame first!
+In order to interact with elements inside a frame or iframe, switch to that frame first!
 
 ### Switching to another frame or iframe
 
