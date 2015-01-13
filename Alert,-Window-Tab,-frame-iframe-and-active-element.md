@@ -64,7 +64,20 @@ $handles = $driver->getWindowHandles();
 If you want to change the focus to the new window opened, switch to the last window opened by
 ```
 $driver->switchTo()->window(
-  nullthrows(last($this->driver->getWindowHandles()))
+  nullthrows(last($driver->getWindowHandles()))
+);
+```
+
+### Create a new tab or window
+```
+// using the browser shortcut to create a new tab
+$driver->getKeyboard()->sendKeys(
+  array(WebDriverKeys::CONTROL, 't'),
+);
+
+// using the browser shortcut to create a new window
+$driver->getKeyboard()->sendKeys(
+  array(WebDriverKeys::CONTROL, 'n'),
 );
 ```
 
