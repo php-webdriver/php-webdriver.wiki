@@ -64,7 +64,7 @@ $handles = $driver->getWindowHandles();
 If you want to change the focus to the new window opened, switch to the last window opened by
 ```
 $driver->switchTo()->window(
-  nullthrows(last($driver->getWindowHandles()))
+  end($driver->getWindowHandles())
 );
 ```
 
