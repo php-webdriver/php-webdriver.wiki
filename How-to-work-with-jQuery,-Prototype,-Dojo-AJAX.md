@@ -17,14 +17,22 @@ function waitForAjax($driver)
 ```
 
 ```php
-function waitForAjax($driver)
+function waitForAjax($driver, $framework='jquery')
 {
+    // javascript framework
+    switch($framework){
+        case 'jquery':
+            $code = "return jQuery.active===0;"; break;
+        case 'prototype':
+            $code = "return Ajax.activeRequestCount;"; break;
+	case 'dojo':
+            $code = "return dojo.io.XMLHTTPTransport.inFlight.length;"; break;
+    }
+
     // wait for at most 30s, retry every 2000ms (2s)
     $driver->wait(30, 2000)->until(
-        function ($driver) {
-            return !$driver->executeScript('return jQuery.active');
-            // for prototype, return !$driver->executeScript('return Ajax.activeRequestCount');
-            // for dojo,  return !$driver->executeScript('return dojo.io.XMLHTTPTransport.inFlight.length');
+        function ($driver, $code) {
+            return $driver->executeScript($code);
         }
     );
 }
