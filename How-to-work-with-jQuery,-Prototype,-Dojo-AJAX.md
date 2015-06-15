@@ -25,8 +25,10 @@ function waitForAjax($driver, $framework='jquery')
             $code = "return jQuery.active===0;"; break;
         case 'prototype':
             $code = "return Ajax.activeRequestCount;"; break;
-	case 'dojo':
+        case 'dojo':
             $code = "return dojo.io.XMLHTTPTransport.inFlight.length;"; break;
+        default:
+            throw new Exception('Not supported framework');
     }
 
     // wait for at most 30s, retry every 2000ms (2s)
