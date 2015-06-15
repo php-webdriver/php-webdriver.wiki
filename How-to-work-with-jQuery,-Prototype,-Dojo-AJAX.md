@@ -8,11 +8,23 @@ $anotherButton = $driver->findElement(WebDriverBy::id('secondButton'));
 * Where waitForAjax method is defined as
 * Two methods are defined use one of these
 ```php
-function waitForAjax($driver)
+function waitForAjax($driver, $framework='jquery')
 {
+    // javascript framework
+    switch($framework){
+        case 'jquery':
+            $code = "return jQuery.active;"; break;
+        case 'prototype':
+            $code = "return Ajax.activeRequestCount;"; break;
+        case 'dojo':
+            $code = "return dojo.io.XMLHTTPTransport.inFlight.length;"; break;
+        default:
+            throw new Exception('Not supported framework');
+    }
+
     do {
         sleep(2);
-    } while ($driver->executeScript('return jQuery.active'));
+    } while ($driver->executeScript($code));
 }
 ```
 
