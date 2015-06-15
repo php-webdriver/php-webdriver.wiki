@@ -23,6 +23,8 @@ function waitForAjax($driver)
     $driver->wait(30, 2000)->until(
         function ($driver) {
             return !$driver->executeScript('return jQuery.active');
+            // for prototype, return !$driver->executeScript('return Ajax.activeRequestCount');
+            // for dojo,  return !$driver->executeScript('return dojo.io.XMLHTTPTransport.inFlight.length');
         }
     );
 }
