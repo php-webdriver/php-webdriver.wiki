@@ -22,7 +22,7 @@ function waitForAjax($driver, $framework='jquery')
     // javascript framework
     switch($framework){
         case 'jquery':
-            $code = "return jQuery.active===0;"; break;
+            $code = "return jQuery.active;"; break;
         case 'prototype':
             $code = "return Ajax.activeRequestCount;"; break;
         case 'dojo':
@@ -34,7 +34,7 @@ function waitForAjax($driver, $framework='jquery')
     // wait for at most 30s, retry every 2000ms (2s)
     $driver->wait(30, 2000)->until(
         function ($driver, $code) {
-            return $driver->executeScript($code);
+            return !$driver->executeScript($code);
         }
     );
 }
