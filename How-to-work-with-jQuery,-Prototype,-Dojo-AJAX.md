@@ -1,7 +1,9 @@
 ```php
 $submitButton = $driver->findElement(WebDriverBy::id('Submit'));
 $submitButton->click();
-waitForAjax($driver);
+waitForAjax($driver); // Default is jquery same with waitForAjax($driver, 'jquery');
+//waitForAjax($driver, 'prototype');
+//waitForAjax($driver, 'dojo');
 $anotherButton = $driver->findElement(WebDriverBy::id('secondButton'));
 ```
 
