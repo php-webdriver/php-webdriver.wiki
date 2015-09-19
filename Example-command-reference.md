@@ -126,6 +126,19 @@ calling php-webdriver code with the value `"done"`.
 
 `$sResult` == "done"
 
+## Window handling
+
+### Getting current window handle
+
+    $handle = $session->getWindowHandle();
+
+### Getting all window handles as array
+
+    $handles = $session->getWindowHandles(); //now can iterate through array to get desired handle
+
+### Switching to window
+
+    $driver->switchTo()->window($handle);
 
 # [IMPORTANT] Everything under this line is not up-to-dated #
 
@@ -163,18 +176,6 @@ TBD - how to do this? Can refer to [JSONWireProtocol](http://code.google.com/p/s
     //it may be worthwhile to encapsulate these steps into a function called draganddrop($src,$target), etc.
 
 ## Window handling
-
-### Getting current window handle
-
-    $handle = $session->window_handle();
-
-### Getting all window handles as array
-
-    $handles = $session->window_handles(); //now can iterate through array to get desired handle
-
-### Switching to window
-
-See project home page or the readme file for examples
 
 ### Closing a window
 
