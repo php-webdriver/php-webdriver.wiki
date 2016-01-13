@@ -1,17 +1,16 @@
 Using php-webdriver it is also possible to take screenshots of a particular element. Here is the code and an example usage:
-```
-   public function TakeScreenshot($element=null){
-
+```php
+   public function TakeScreenshot($element=null) {
         // Change the Path to your own settings
         $screenshot = $this->TempDirectoryPath . time() . ".png";
 
         // Change the driver instance
         $this->driver->takeScreenshot($screenshot);
-        if(!file_exists($screenshot)){
+        if(!file_exists($screenshot)) {
             throw new Exception('Could not save screenshot');
         }
         
-        if(!(bool)$element){
+        if( ! (bool) $element) {
             return $screenshot;
         }
         
@@ -34,7 +33,7 @@ Using php-webdriver it is also possible to take screenshots of a particular elem
         
         // unlink($screenshot); // unlink function might be restricted in mac os x.
         
-        if(!file_exists($element_screenshot)){
+        if( ! file_exists($element_screenshot)) {
             throw new Exception('Could not save element screenshot');
         }
         
@@ -43,7 +42,7 @@ Using php-webdriver it is also possible to take screenshots of a particular elem
 ```
 ## Basic Usage
 
-```
+```php
     <?php
 
     $full_screenshot = TakeScreenshot();
