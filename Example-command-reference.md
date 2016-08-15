@@ -201,7 +201,7 @@ See project home page or the readme file for examples
 ### Switch Frame With the updated bindings
 
         //Find an iframe
-        $iframe = $session->findElement(WebDriverBy::tagName('iframe));
+        $iframe = $session->findElement(WebDriverBy::tagName('iframe'));
 
         //Get the iframe id
         $frameId = $iframe->getAttribute('id');
