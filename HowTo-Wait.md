@@ -13,5 +13,5 @@ $driver->wait(10, 500)->until(
 An implicit wait is to tell WebDriver to poll the DOM for a certain amount of time when trying to find an element or elements if they are not immediately available. The default setting is 0. Once set, the implicit wait is set for the life of the WebDriver object instance.
 
 ```
-$this->driver->manage()->timeouts()->implicitlyWait(10);
+$driver->manage()->timeouts()->implicitlyWait(10);
 ```
