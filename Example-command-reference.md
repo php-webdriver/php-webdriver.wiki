@@ -140,76 +140,30 @@ calling php-webdriver code with the value `"done"`.
 
     $driver->switchTo()->window($handle);
 
-# [IMPORTANT] Everything under this line is not up-to-dated #
+### Switch Frame
 
-### Sending native keypress OR pressing non-text key
+    //Find an iframe
+    $iframe = $session->findElement(WebDriverBy::tagName('iframe'));
 
-TBD - how to do this? Can refer to [JSONWireProtocol](http://code.google.com/p/selenium/wiki/JsonWireProtocol#/session/:sessionId/element/:id/value), but how to send the keycode?
+    //Get the iframe id
+    $frameId = $iframe->getAttribute('id');
+
+    //Switch the driver to the iframe
+    $session->switchTo()->frame($frameId);
+    
+    <Do whatever you needed to do in the i-frame (click a link, for me)>
+
+    //Go back to the main document
+    $session->switchTo()->defaultContent(); 
 
 ### Get attribute of an element
 
-    $attr = $session->element('id','signin')->attribute('maxlength');
+    [TODO]
 
 ### Get value of an input element
 
-    // no direct method to call like $element->value(); since that is not in the protocol
-    $element->attribute("value");
+    [TODO]
 
 ### Take a screenshot
 
-    $imgData = base64_decode($session->screenshot());
-    file_put_contents('screenshot.png', $imgData);
-
-### Drag And Drop
-
-#### Drag and Drop from one element to another
-
-    //this requires a sequence of steps as follows:
-    //1st find the source and target/destination elements to use as reference to do the drag and drop
-    $from = $session->element('xpath',"//div[@class='here']");
-    $to = $session->element('id','there');
-    //now perform drag and drop
-    $session->moveto(array('element' => $from->getID())); //move to source location, using reference to source element
-    $session->buttondown(""); //click mouse to start drag, defaults to left mouse button
-    $session->moveto(array('element' => $to->getID())); //move to target location, using reference to target element
-    $session->buttonup(""); //release mouse to complete drag and drop operation
-    //it may be worthwhile to encapsulate these steps into a function called draganddrop($src,$target), etc.
-
-## Window handling
-
-### Closing a window
-
-See project home page or the readme file for examples
-
-## Switching frames
-
-	// Open URL
-	$session->open('http://www.facebook.com/cocacola');
-
-	// Grab hold of the ID of your iframe
-	$id = $session->element('xpath', "//div[@id='pagelet_app_runner']//iframe")->attribute('id');
-
-	// Switch frames using that ID
-	$session->frame(array('id'=>$id));
-
-	// Output the HTML so we can see the right frame was selected
-	echo $session->source();
-
-	// Do element queries as normal
-	var_dump($session->element('id', "bottom]")->displayed());
-
-### Switch Frame With the updated bindings
-
-        //Find an iframe
-        $iframe = $session->findElement(WebDriverBy::tagName('iframe'));
-
-        //Get the iframe id
-        $frameId = $iframe->getAttribute('id');
-
-        //Switch the driver to the iframe
-        $session->switchTo()->frame($frameId);
-        
-        <Do whatever you needed to do in the i-frame (click a link, for me)>
-
-        //Go back to the main document
-        $session->switchTo()->defaultContent(); 
+    [TODO]
