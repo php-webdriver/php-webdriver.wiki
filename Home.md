@@ -1,9 +1,8 @@
-Welcome to php-webdriver. Here are some useful resources to help you get started.
+Welcome to php-webdriver. Here are some useful resources to help you get started. Also note other wiki pages in the content.
 
 * [Example command reference](https://github.com/facebook/php-webdriver/wiki/Example-command-reference)
-* [HowTo Launch Each Browser](https://github.com/facebook/php-webdriver/wiki/Launching-Browsers)
-* [HowTo Work with jQuery/Ajax](https://github.com/facebook/php-webdriver/wiki/How-to-work-with-jQuery-AJAX)
-* [HowTo Work with Element Hierarchy](https://github.com/facebook/php-webdriver/wiki/Working-with-element-hierarchy)
-* [HowTo Work with mobile devices](https://github.com/facebook/php-webdriver/wiki/Working-with-mobile-devices)
+<!-- [HowTo Launch Each Browser](https://github.com/facebook/php-webdriver/wiki/Launching-Browsers) -->
+* [HowTo Wait](https://github.com/facebook/php-webdriver/wiki/HowTo-Wait)
+* [HowTo work with alert, window tabs, frames and iframes](https://github.com/facebook/php-webdriver/wiki/Alert,-tabs,-frames,-iframes)
+* [HowTo Work with Ajax](https://github.com/facebook/php-webdriver/wiki/How-to-work-with-AJAX-(jQuery,-Prototype,-Dojo)) - in jQuery, Dojo, Prorotype
 * [HowTo Take Full Screenshots or of an Element](https://github.com/facebook/php-webdriver/wiki/Taking-Full-Screenshot-and-of-an-Element)
-* [HowTo Ask the User for an Input and Waiting for an Input](https://github.com/facebook/php-webdriver/wiki/Asking-User-for-an-Input-and-Waiting)
