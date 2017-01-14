@@ -17,9 +17,70 @@ $driver->wait(10, 500)->until(
 );
 ```
 
+## Available conditions to wait for
+
+There is many prepared conditions you can pass to the `unit()` method. All of them subclass `WebDriverExpectedCondition`.
+
+### Wait for title
+- `titleIs()`
+- `titleContains()`
+- `titleMatches()`
+
+### Wait for URL
+- `urlIs()`
+- `urlContains()`
+- `urlMatches()`
+
+### Elements and their text
+- `presenceOfElementLocated()`
+- `presenceOfAllElementsLocatedBy()`
+- `elementTextIs()`
+- `elementTextContains()`
+- `elementTextMatches()`
+- `textToBePresentInElementValue()`
+
+### Elements visibility and invisibility
+- `visibilityOfElementLocated()`
+- `visibilityOf()`
+- `invisibilityOfElementLocated()`
+- `invisibilityOfElementWithText()`
+
+### Frames, windows, alerts
+- `frameToBeAvailableAndSwitchToIt()`
+- `elementToBeClickable()`
+- `alertIsPresent()`
+- `numberOfWindowsToBe()`
+
+### Special conditions
+- `stalenessOf()`
+- `refreshed()`
+- `not()`
+- `elementToBeSelected()`
+- `elementSelectionStateToBe()`
+
+
+### Custom conditions
+
+The `until()` method accepts also any callable, providing you an possibility to implement custom condition like this:
+
+```php
+$this->driver->wait()->until(
+    function () {
+        $elements = $this->driver->findElements(WebDriverBy::cssSelector('li.foo'));
+
+        return count($elements) > 5;
+    },
+    'Error locating more than five elements'
+);
+```
+
+This example condition will wait until more than 5 elements with selector `li.foo` appears.
+
 # Implicit Waits
 An implicit wait is to tell WebDriver to poll the DOM for a certain amount of time when trying to find an element or elements if they are not immediately available. The default setting is 0. Once set, the implicit wait is set for the life of the WebDriver object instance.
 
 ```
 $driver->manage()->timeouts()->implicitlyWait(10);
 ```
+
+**It is recommended to use explicit wait instead of the implicit one. See for example [this Stackoverflow answer](http://stackoverflow.com/a/28067495/464890) for some reasoning.**
