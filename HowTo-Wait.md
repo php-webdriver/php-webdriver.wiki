@@ -64,7 +64,7 @@ There is many prepared conditions you can pass to the `unit()` method. All of th
 The `until()` method accepts also any callable, providing you an possibility to implement custom condition like this:
 
 ```php
-$this->driver->wait()->until(
+$driver->wait()->until(
     function () {
         $elements = $this->driver->findElements(WebDriverBy::cssSelector('li.foo'));
 
