@@ -65,8 +65,8 @@ The `until()` method accepts also any callable, providing you an possibility to 
 
 ```php
 $driver->wait()->until(
-    function () {
-        $elements = $this->driver->findElements(WebDriverBy::cssSelector('li.foo'));
+    function () use ($driver) {
+        $elements = $driver->findElements(WebDriverBy::cssSelector('li.foo'));
 
         return count($elements) > 5;
     },
