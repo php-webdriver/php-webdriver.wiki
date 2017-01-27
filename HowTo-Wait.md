@@ -19,7 +19,7 @@ $driver->wait(10, 500)->until(
 
 ## Available conditions to wait for
 
-There is many prepared conditions you can pass to the `unit()` method. All of them subclass `WebDriverExpectedCondition`.
+There are many prepared conditions you can pass to the `until()` method. All of them subclass `WebDriverExpectedCondition`.
 
 ### Wait for title
 - `titleIs()`
