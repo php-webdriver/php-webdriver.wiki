@@ -1,4 +1,4 @@
-FirefoxProfile is the class managing the firefox profile. You can find more details in https://code.google.com/p/selenium/wiki/FirefoxDriver. Here is the guide of using FirefoxProfile in `facebook/php-webdirver`.
+FirefoxProfile is the class managing the firefox profile. You can find more details in https://code.google.com/p/selenium/wiki/FirefoxDriver. Here is the guide of using FirefoxProfile in `facebook/php-webdriver`.
 
 ### Create an instance of FirefoxProfile
     $profile = new FirefoxProfile();
