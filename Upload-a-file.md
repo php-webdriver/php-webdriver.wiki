@@ -18,7 +18,7 @@
   $fileInput->sendKeys($filePath)->submit();
 ```
 
-**To upload remote hosted images you need to save them locally first then do the upload process:**
+**To upload remote hosted images you need to save them locally first:**
 
 ```php
   // set local temp path
