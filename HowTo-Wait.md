@@ -17,17 +17,6 @@ $driver->wait(10, 500)->until(
 );
 ```
 
-## Wait until an element is added to the DOM
-
-```php
-$driver->wait(10, 1000)->until(
-  WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('first_name'))
-);
-
-$driver->findElement(WebDriverBy::id('first_name'))->click();
-$driver->getKeyboard()->sendKeys('James');
-```
-
 ## Available conditions to wait for
 
 There are many prepared conditions you can pass to the `until()` method. All of them subclass `WebDriverExpectedCondition`.
@@ -52,7 +41,19 @@ There are many prepared conditions you can pass to the `until()` method. All of 
 
 ### Elements visibility and invisibility
 - `visibilityOfElementLocated()`
-- `visibilityOf()`
+```php
+$driver->wait(10, 1000)->until(
+  WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('first_name'))
+);
+```
+
+- `visibilityOf()` - note the element must already be present in the DOM and you only waits until it became visible
+```php
+$element = $driver->findElement(WebDriverBy::id('first_name'));
+$driver->wait(10, 1000)->until(
+  WebDriverExpectedCondition::visibilityOf($element)
+);
+```
 - `invisibilityOfElementLocated()`
 - `invisibilityOfElementWithText()`
 
