@@ -157,8 +157,7 @@ calling php-webdriver code with the value `"done"`.
     $session->switchTo()->defaultContent(); 
 
 ### Get attribute of an element
-
-    [TODO]
+    $title = $driver->findElement(WebDriverBy::id('signin'))->getAttribute('title');
 
 ### Get value of an input element
 
