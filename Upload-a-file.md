@@ -2,7 +2,7 @@
 
 ```html
   <!-- Upload input element -->
-  <input type='file' id='file_input'></input>
+  <input type="file" id="file_input"></input>
 ```
 
 **Your upload code will look like this:**
