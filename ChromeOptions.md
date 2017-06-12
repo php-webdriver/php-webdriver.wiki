@@ -7,7 +7,7 @@ ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You
 ### Using a different Chrome executable
 ```php
     // Setting the binary is optional. 
-    $options->setBinary('/home/php-webdirver/chrome/my_chrome_binary');
+    $options->setBinary('/home/php-webdriver/chrome/my_chrome_binary');
 ```
 ### Adding Arguments
 ```php
