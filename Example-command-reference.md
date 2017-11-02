@@ -165,4 +165,6 @@ calling php-webdriver code with the value `"done"`.
 
 ### Take a screenshot
 
-    [TODO]
+    $filename = __DIR__ . '/myfile.png';
+    $screenshot = $driver->takeScreenshot();
+    file_put_contents($filename, $screenshot);
