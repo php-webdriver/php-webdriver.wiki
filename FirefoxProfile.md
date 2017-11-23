@@ -24,3 +24,7 @@ This page includes other useful preferences. http://kb.mozillazine.org/About:con
     $caps->setCapability(FirefoxDriver::PROFILE, $profile);
 
     $driver = RemoteWebDriver::create($url, $caps);
+
+### TODO
+
+Start Firefox in headless mode.
