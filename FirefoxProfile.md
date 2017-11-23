@@ -25,6 +25,6 @@ This page includes other useful preferences. http://kb.mozillazine.org/About:con
 
     $driver = RemoteWebDriver::create($url, $caps);
 
-### TODO
+### Start Firefox in headless mode
 
-Start Firefox in headless mode.
+TODO
