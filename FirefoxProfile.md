@@ -28,3 +28,9 @@ This page includes other useful preferences. http://kb.mozillazine.org/About:con
 ### Start Firefox in headless mode
 
 TODO
+
+Temporary solution: Run
+
+    $ export MOZ_HEADLESS=1
+
+before running Selenium.
