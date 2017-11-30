@@ -1,4 +1,4 @@
-ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You can find more details in https://sites.google.com/a/chromium.org/chromedriver/capabilities. Here is the guide of using ChromeOptions in `facebook/php-webdirver`.
+ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You can find more details in https://sites.google.com/a/chromium.org/chromedriver/capabilities. Here is the guide of using ChromeOptions in `facebook/php-webdriver`.
 
 ### Create an instance of ChromeOptions
 ```php
