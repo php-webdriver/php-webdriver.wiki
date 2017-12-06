@@ -45,7 +45,7 @@ foreach ($elements as $element) {
 }
 ```
 
-If none element matches when using the `findElements()` method, an empty array is returned (**but no exception is thrown**, unlike when using `findElements()` method).
+If none element matches when using the `findElements()` method, an empty array is returned (**but no exception is thrown**, unlike when using `findElement()` method - see above).
 
 ## Waiting for an element
 
