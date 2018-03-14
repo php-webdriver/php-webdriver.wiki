@@ -38,7 +38,7 @@ This page is work-in-progress part of [#469](https://github.com/facebook/php-web
 | Find Elements From Element | POST | /session/:sessionId/element/:id/elements | POST | /session/{session id}/element/{element id}/elements |
 | Describe the identified element | GET | /session/:sessionId/element/:id | - |  |
 | Is Element Selected | GET | /session/:sessionId/element/:id/selected | GET | /session/{session id}/element/{element id}/selected |
-| Get Element Attribute | GET | /session/:sessionId/element/:id/attribute/:name | GET | /session/{session id}/element/{element id}/attribute/{name} |
+| Get Element Attribute | GET | /session/:sessionId/element/:id/attribute/:name | GET | /session/{session id}/element/{element id}/attribute/{name} (should use javascript atom `//javascript/webdriver/atoms:get-attribute` to read the value) |
 | Get Element Property | - |  | GET | /session/{session id}/element/{element id}/property/{name} |
 | Get Element CSS Value | GET | /session/:sessionId/element/:id/css/:propertyName | GET | /session/{session id}/element/{element id}/css/{property name} |
 | Get Element Text | GET | /session/:sessionId/element/:id/text | GET | /session/{session id}/element/{element id}/text |
@@ -50,10 +50,10 @@ This page is work-in-progress part of [#469](https://github.com/facebook/php-web
 | Element Send Keys | POST | /session/:sessionId/element/:id/value | POST | /session/{session id}/element/{element id}/value |
 | Send a sequence of key strokes to the active element | POST | /session/:sessionId/keys | - |  |
 | Submit a FORM element | POST | /session/:sessionId/element/:id/submit | - |  |
-| Test if two element IDs refer to the same DOM element | GET | /session/:sessionId/element/:id/equals/:other | - |  |
-| Determine if an element is currently displayed | GET | /session/:sessionId/element/:id/displayed | - |  |
-| Determine an element's location on the screen once it has been scrolled into view | GET | /session/:sessionId/element/:id/location_in_view | - |  |
-| Determine an element's size in pixels | GET | /session/:sessionId/element/:id/size | - |  |
+| Test if two element IDs refer to the same DOM element | GET | /session/:sessionId/element/:id/equals/:other | - | Removed, could be implemented client-side  |
+| Determine if an element is currently displayed | GET | /session/:sessionId/element/:id/displayed | - | Atom needs to be used instead: `//javascript/atoms/fragments:is-displayed`  |
+| Determine an element's location on the screen once it has been scrolled into view | GET | /session/:sessionId/element/:id/location_in_view | - | Removed |
+| Determine an element's size in pixels | GET | /session/:sessionId/element/:id/size | - | Use appropriate values from Get Element Rect  |
 | Get Page Source | GET | /session/:sessionId/source | GET | /session/{session id}/source |
 | Execute Script | POST | /session/:sessionId/execute | POST | /session/{session id}/execute/sync |
 | Execute Async Script | POST | /session/:sessionId/execute_async | POST | /session/{session id}/execute/async |
