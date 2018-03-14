@@ -6,76 +6,78 @@ This page is work-in-progress part of [#469](https://github.com/facebook/php-web
 | New Session | POST | /session | POST | /session |
 | Returns a list of the currently active sessions | GET | /sessions | - |  |
 | Retrieve the capabilities of the specified session | GET | /session/:sessionId | - |  |
-| Delete Session | DELETE | /session/:sessionId | DELETE | /session/{session id} |
+| Delete Session | DELETE | /session/:sessionId | DELETE | /session/{session id} |
 | Status | GET | /status | GET | /status |
-| Get Timeouts | - |  | GET | /session/{session id}/timeouts |
-| Set Timeouts | POST | /session/:sessionId/timeouts | POST | /session/{session id}/timeouts |
-| Set the asynchronous scripts timeout  | POST | /session/:sessionId/timeouts/async_script | - |  |
-| Set the amount of time the driver should wait when searching for elements | POST | /session/:sessionId/timeouts/implicit_wait | - |  |
-| Navigate To | POST | /session/:sessionId/url | POST | /session/{session id}/url |
-| Get Current URL | GET | /session/:sessionId/url | GET | /session/{session id}/url |
-| Back | POST | /session/:sessionId/back | POST | /session/{session id}/back |
-| Forward | POST | /session/:sessionId/forward | POST | /session/{session id}/forward |
-| Refresh | POST | /session/:sessionId/refresh | POST | /session/{session id}/refresh |
-| Get Title | GET | /session/:sessionId/title | GET | /session/{session id}/title |
-| Get Window Handle | GET | /session/:sessionId/window_handle | GET | /session/{session id}/window |
-| Close Window | DELETE | /session/:sessionId/window | DELETE | /session/{session id}/window |
-| Switch To Window | POST | /session/:sessionId/window | POST | /session/{session id}/window |
-| Get Window Handles | GET | /session/:sessionId/window_handles | GET | /session/{session id}/window/handles |
-| Switch To Frame | POST | /session/:sessionId/frame | POST | /session/{session id}/frame |
-| Switch To Parent Frame | POST | /session/:sessionId/frame/parent | POST | /session/{session id}/frame/parent |
-| Get Window Rect | GET | /session/:sessionId/window/:windowHandle/size | GET | /session/{session id}/window/rect |
-| Set Window Rect | POST | /session/:sessionId/window/:windowHandle/size | POST | /session/{session id}/window/rect |
-| Maximize Window | POST | /session/:sessionId/window/:windowHandle/maximize | POST | /session/{session id}/window/maximize |
-| Minimize Window | - |  | POST | /session/{session id}/window/minimize |
-| Fullscreen Window | - |  | POST | /session/{session id}/window/fullscreen |
-| Change the position of the specified window | POST | /session/:sessionId/window/:windowHandle/position | - |  |
-| Get the position of the specified window | GET | /session/:sessionId/window/:windowHandle/position | - |  |
-| Get Active Element | POST | /session/:sessionId/element/active | GET | /session/{session id}/element/active |
-| Find Element | POST | /session/:sessionId/element | POST | /session/{session id}/element |
-| Find Elements | POST | /session/:sessionId/elements | POST | /session/{session id}/elements |
-| Find Element From Element | POST | /session/:sessionId/element/:id/element | POST | /session/{session id}/element/{element id}/element |
-| Find Elements From Element | POST | /session/:sessionId/element/:id/elements | POST | /session/{session id}/element/{element id}/elements |
-| Describe the identified element | GET | /session/:sessionId/element/:id | - |  |
-| Is Element Selected | GET | /session/:sessionId/element/:id/selected | GET | /session/{session id}/element/{element id}/selected |
-| Get Element Attribute | GET | /session/:sessionId/element/:id/attribute/:name | GET | /session/{session id}/element/{element id}/attribute/{name} (should use javascript atom `//javascript/webdriver/atoms:get-attribute` to read the value) |
-| Get Element Property | - |  | GET | /session/{session id}/element/{element id}/property/{name} |
-| Get Element CSS Value | GET | /session/:sessionId/element/:id/css/:propertyName | GET | /session/{session id}/element/{element id}/css/{property name} |
-| Get Element Text | GET | /session/:sessionId/element/:id/text | GET | /session/{session id}/element/{element id}/text |
-| Get Element Tag Name | GET | /session/:sessionId/element/:id/name | GET | /session/{session id}/element/{element id}/name |
-| Get Element Rect | GET | /session/:sessionId/element/:id/location | GET | /session/{session id}/element/{element id}/rect |
-| Is Element Enabled | GET | /session/:sessionId/element/:id/enabled | GET | /session/{session id}/element/{element id}/enabled |
-| Element Click | POST | /session/:sessionId/element/:id/click | POST | /session/{session id}/element/{element id}/click |
-| Element Clear | POST | /session/:sessionId/element/:id/clear | POST | /session/{session id}/element/{element id}/clear |
-| Element Send Keys | POST | /session/:sessionId/element/:id/value | POST | /session/{session id}/element/{element id}/value |
+| Get Timeouts | - |  | GET | /session/{session id}/timeouts |
+| Set Timeouts | POST | /session/:sessionId/timeouts | POST | /session/{session id}/timeouts |
+| Set the asynchronous scripts timeout  | POST | /session/:sessionId/timeouts/async_script | - | Removed. Set Timeouts could be used instead.  |
+| Set the amount of time the driver should wait when searching for elements | POST | /session/:sessionId/timeouts/implicit_wait | - | Removed. Set Timeouts could be used instead.  |
+| Navigate To | POST | /session/:sessionId/url | POST | /session/{session id}/url |
+| Get Current URL | GET | /session/:sessionId/url | GET | /session/{session id}/url |
+| Back | POST | /session/:sessionId/back | POST | /session/{session id}/back |
+| Forward | POST | /session/:sessionId/forward | POST | /session/{session id}/forward |
+| Refresh | POST | /session/:sessionId/refresh | POST | /session/{session id}/refresh |
+| Get Title | GET | /session/:sessionId/title | GET | /session/{session id}/title |
+| Get Window Handle | GET | /session/:sessionId/window_handle | GET | /session/{session id}/window |
+| Close Window | DELETE | /session/:sessionId/window | DELETE | /session/{session id}/window |
+| Switch To Window | POST | /session/:sessionId/window | POST | /session/{session id}/window |
+| Get Window Handles | GET | /session/:sessionId/window_handles | GET | /session/{session id}/window/handles |
+| Switch To Frame | POST | /session/:sessionId/frame | POST | /session/{session id}/frame |
+| Switch To Parent Frame | POST | /session/:sessionId/frame/parent | POST | /session/{session id}/frame/parent |
+| Get Window Rect | - |   | GET | /session/{session id}/window/rect |
+| Set Window Rect | - |   | POST | /session/{session id}/window/rect |
+| Maximize Window | POST | /session/:sessionId/window/:windowHandle/maximize | POST | /session/{session id}/window/maximize |
+| Minimize Window | - |  | POST | /session/{session id}/window/minimize |
+| Fullscreen Window | - |  | POST | /session/{session id}/window/fullscreen |
+| Get Window Size | GET | /session/:sessionId/window/:windowHandle/size | - | Use via Set Window Rect |
+| Set Window Size | POST | /session/:sessionId/window/:windowHandle/size | - | Use via Get Window Rect |
+| Change the position of the specified window | POST | /session/:sessionId/window/:windowHandle/position | - | Use via Set Window Rect |
+| Get the position of the specified window | GET | /session/:sessionId/window/:windowHandle/position | - | Use via Get Window Rect  |
+| Get Active Element | POST | /session/:sessionId/element/active | GET | /session/{session id}/element/active |
+| Find Element | POST | /session/:sessionId/element | POST | /session/{session id}/element |
+| Find Elements | POST | /session/:sessionId/elements | POST | /session/{session id}/elements |
+| Find Element From Element | POST | /session/:sessionId/element/:id/element | POST | /session/{session id}/element/{element id}/element |
+| Find Elements From Element | POST | /session/:sessionId/element/:id/elements | POST | /session/{session id}/element/{element id}/elements |
+| Describe the identified element | GET | /session/:sessionId/element/:id | - | Removed |
+| Is Element Selected | GET | /session/:sessionId/element/:id/selected | GET | /session/{session id}/element/{element id}/selected |
+| Get Element Attribute | GET | /session/:sessionId/element/:id/attribute/:name | GET | /session/{session id}/element/{element id}/attribute/{name} (should use javascript atom `//javascript/webdriver/atoms:get-attribute` to read the value) |
+| Get Element Property | - |  | GET | /session/{session id}/element/{element id}/property/{name} |
+| Get Element CSS Value | GET | /session/:sessionId/element/:id/css/:propertyName | GET | /session/{session id}/element/{element id}/css/{property name} |
+| Get Element Text | GET | /session/:sessionId/element/:id/text | GET | /session/{session id}/element/{element id}/text |
+| Get Element Tag Name | GET | /session/:sessionId/element/:id/name | GET | /session/{session id}/element/{element id}/name |
+| Get Element Rect | GET | /session/:sessionId/element/:id/location | GET | /session/{session id}/element/{element id}/rect |
+| Is Element Enabled | GET | /session/:sessionId/element/:id/enabled | GET | /session/{session id}/element/{element id}/enabled |
+| Element Click | POST | /session/:sessionId/element/:id/click | POST | /session/{session id}/element/{element id}/click |
+| Element Clear | POST | /session/:sessionId/element/:id/clear | POST | /session/{session id}/element/{element id}/clear |
+| Element Send Keys | POST | /session/:sessionId/element/:id/value | POST | /session/{session id}/element/{element id}/value |
 | Send a sequence of key strokes to the active element | POST | /session/:sessionId/keys | - |  |
-| Submit a FORM element | POST | /session/:sessionId/element/:id/submit | - |  |
+| Submit a FORM element | POST | /session/:sessionId/element/:id/submit | - | Javascript snippet polyfill could be used instead |
 | Test if two element IDs refer to the same DOM element | GET | /session/:sessionId/element/:id/equals/:other | - | Removed, could be implemented client-side  |
 | Determine if an element is currently displayed | GET | /session/:sessionId/element/:id/displayed | - | Atom needs to be used instead: `//javascript/atoms/fragments:is-displayed`  |
 | Determine an element's location on the screen once it has been scrolled into view | GET | /session/:sessionId/element/:id/location_in_view | - | Removed |
 | Determine an element's size in pixels | GET | /session/:sessionId/element/:id/size | - | Use appropriate values from Get Element Rect  |
-| Get Page Source | GET | /session/:sessionId/source | GET | /session/{session id}/source |
-| Execute Script | POST | /session/:sessionId/execute | POST | /session/{session id}/execute/sync |
-| Execute Async Script | POST | /session/:sessionId/execute_async | POST | /session/{session id}/execute/async |
-| Get All Cookies | GET | /session/:sessionId/cookie | GET | /session/{session id}/cookie |
-| Get Named Cookie | - |  | GET | /session/{session id}/cookie/{name} |
-| Add Cookie | POST | /session/:sessionId/cookie | POST | /session/{session id}/cookie |
-| Delete Cookie | DELETE | /session/:sessionId/cookie/:name | DELETE | /session/{session id}/cookie/{name} |
+| Get Page Source | GET | /session/:sessionId/source | GET | /session/{session id}/source |
+| Execute Script | POST | /session/:sessionId/execute | POST | /session/{session id}/execute/sync |
+| Execute Async Script | POST | /session/:sessionId/execute_async | POST | /session/{session id}/execute/async |
+| Get All Cookies | GET | /session/:sessionId/cookie | GET | /session/{session id}/cookie |
+| Get Named Cookie | - |  | GET | /session/{session id}/cookie/{name} |
+| Add Cookie | POST | /session/:sessionId/cookie | POST | /session/{session id}/cookie |
+| Delete Cookie | DELETE | /session/:sessionId/cookie/:name | DELETE | /session/{session id}/cookie/{name} |
 | Delete All Cookies | DELETE | /session/:sessionId/cookie | DELETE | /session/{session id)/cookie |
 | Get the current browser orientation | GET | /session/:sessionId/orientation | - |  |
 | Set the browser orientation | POST | /session/:sessionId/orientation | - |  |
-| Dismiss Alert | POST | /session/:sessionId/dismiss_alert | POST | /session/{session id}/alert/dismiss |
-| Accept Alert | POST | /session/:sessionId/accept_alert | POST | /session/{session id}/alert/accept |
-| Get Alert Text | GET | /session/:sessionId/alert_text | GET | /session/{session id}/alert/text |
-| Send Alert Text | POST | /session/:sessionId/alert_text | POST | /session/{session id}/alert/text |
-| Take Screenshot | GET | /session/:sessionId/screenshot | GET | /session/{session id}/screenshot |
-| Take Element Screenshot | - |  | GET | /session/{session id}/element/{element id}/screenshot |
+| Dismiss Alert | POST | /session/:sessionId/dismiss_alert | POST | /session/{session id}/alert/dismiss |
+| Accept Alert | POST | /session/:sessionId/accept_alert | POST | /session/{session id}/alert/accept |
+| Get Alert Text | GET | /session/:sessionId/alert_text | GET | /session/{session id}/alert/text |
+| Send Alert Text | POST | /session/:sessionId/alert_text | POST | /session/{session id}/alert/text |
+| Take Screenshot | GET | /session/:sessionId/screenshot | GET | /session/{session id}/screenshot |
+| Take Element Screenshot | - |  | GET | /session/{session id}/element/{element id}/screenshot |
 
 # Actions
 | Command | JsonWireProtocol<br>Method | JsonWireProtocol<br>URI Template | W3C WebDriver<br>Method | W3C WebDriver<br>URI Template |
 |---|---|---|---|---|
-| Perform Actions | - |  | POST | /session/{session id}/actions |
-| Release Actions | - |  | DELETE | /session/{session id}/actions |
+| Perform Actions | - |  | POST | /session/{session id}/actions |
+| Release Actions | - |  | DELETE | /session/{session id}/actions |
 
 | Command | JsonWireProtocol<br>Method | JsonWireProtocol<br>URI Template | W3C WebDriver<br>Method | W3C WebDriver<br>URI Template |
 |---|---|---|---|---|
