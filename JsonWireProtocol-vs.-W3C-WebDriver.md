@@ -54,7 +54,7 @@ This page is work-in-progress part of [#469](https://github.com/facebook/php-web
 | Submit a FORM element | POST | /session/:sessionId/element/:id/submit | - | Javascript snippet polyfill could be used instead |
 | Test if two element IDs refer to the same DOM element | GET | /session/:sessionId/element/:id/equals/:other | - | Removed, could be implemented client-side  |
 | Determine if an element is currently displayed | GET | /session/:sessionId/element/:id/displayed | - | Atom needs to be used instead: `//javascript/atoms/fragments:is-displayed`  |
-| Determine an element's location on the screen once it has been scrolled into view | GET | /session/:sessionId/element/:id/location_in_view | - | Removed |
+| Determine an element's location on the screen once it has been scrolled into view | GET | /session/:sessionId/element/:id/location_in_view | - | Removed, should be replaced by [javascript snippet](https://github.com/SeleniumHQ/selenium/blob/a1238d1a0d2316f578f2b5c2dfb7536500a42f99/java/client/src/org/openqa/selenium/remote/http/W3CHttpCommandCodec.java#L231) |
 | Determine an element's size in pixels | GET | /session/:sessionId/element/:id/size | - | Use appropriate values from Get Element Rect  |
 | Get Page Source | GET | /session/:sessionId/source | GET | /session/{session id}/source |
 | Execute Script | POST | /session/:sessionId/execute | POST | /session/{session id}/execute/sync |
