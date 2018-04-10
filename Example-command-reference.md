@@ -161,7 +161,8 @@ calling php-webdriver code with the value `"done"`.
 
 ### Get value of an input element
 
-    [TODO]
+    $inputElement = $driver->findElement(WebDriverBy::id('username'))
+    $value = $inputElement->getAttribute('value');
 
 ### Take a screenshot
 
