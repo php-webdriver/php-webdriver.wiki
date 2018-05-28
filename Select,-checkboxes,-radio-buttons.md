@@ -2,7 +2,7 @@ Php-webdriver provides helper classes to simplify interaction with `<select>`, `
 
 ## Select (`WebDriverSelect` helper class)
 
-Consider following Select tag, with "English" options preselected.
+Consider following `<select>` tag, with "English" option preselected.
 
 ```html
 <select name="language">
