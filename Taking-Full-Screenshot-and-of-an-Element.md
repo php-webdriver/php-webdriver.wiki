@@ -19,8 +19,8 @@ Using php-webdriver it is also possible to take screenshots of a particular elem
         $element_width = $element->getSize()->getWidth();
         $element_height = $element->getSize()->getHeight();
         
-        $element_src_x = $element->getLocation()->getX();
-        $element_src_y = $element->getLocation()->getY();
+        $element_src_x = $element->getLocationOnScreenOnceScrolledIntoView()->getX();
+        $element_src_y = $element->getLocationOnScreenOnceScrolledIntoView()->getY();
         
         // Create image instances
         $src = imagecreatefrompng($screenshot);
