@@ -27,7 +27,7 @@ Using php-webdriver it is also possible to take screenshots of a particular elem
         $dest = imagecreatetruecolor($element_width, $element_height);
 
         // Copy
-        imagecopy($dest, $src, 0, 0, $element_src_x, $element_src_y, $element_width, $element_height);
+        imagecopy($dest, $src, 0, 0, (int) ceil($element_src_x), (int) ceil($element_src_y), (int) ceil($element_width), (int) ceil($element_height));
         
         imagepng($dest, $element_screenshot);
         
