@@ -3,7 +3,7 @@ An explicit waits is code you define to wait for a certain condition to occur be
 
 ```php
 
-// Wait for the page tile to be 'My Page'. 
+// Wait for the page title to be 'My Page'. 
 
 // Default wait (= 30 sec)
 $driver->wait()->until(
