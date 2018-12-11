@@ -15,6 +15,12 @@ Using php-webdriver it is also possible to take screenshots of a particular elem
         
         $element_src_x = $element->getLocationOnScreenOnceScrolledIntoView()->getX();
         $element_src_y = $element->getLocationOnScreenOnceScrolledIntoView()->getY();
+
+        // Change the driver instance
+        $this->driver->takeScreenshot($screenshot);
+        if(! file_exists($screenshot)) {
+            throw new Exception('Could not save screenshot');
+        }
         
         // Create image instances
         $src = imagecreatefrompng($screenshot);
