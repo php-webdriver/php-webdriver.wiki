@@ -4,16 +4,10 @@ Using php-webdriver it is also possible to take screenshots of a particular elem
         // Change the Path to your own settings
         $screenshot = $this->TempDirectoryPath . time() . ".png";
 
-        // Change the driver instance
-        $this->driver->takeScreenshot($screenshot);
-        if(!file_exists($screenshot)) {
-            throw new Exception('Could not save screenshot');
-        }
-        
         if( ! (bool) $element) {
             return $screenshot;
         }
-        
+
         $element_screenshot = $this->TempDirectoryPath . time() . ".png"; // Change the path here as well
         
         $element_width = $element->getSize()->getWidth();
