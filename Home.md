@@ -8,4 +8,3 @@ Welcome to php-webdriver. Here are some useful resources to help you get started
 * [Dealing with Select, checkboxes and radiobuttons using helper classes](https://github.com/facebook/php-webdriver/wiki/Select,-checkboxes,-radio-buttons)
 * [HowTo Work with Ajax](https://github.com/facebook/php-webdriver/wiki/How-to-work-with-AJAX-(jQuery,-Prototype,-Dojo)) - in jQuery, Dojo, Prototype
 * [HowTo Take Full Screenshots or of an Element](https://github.com/facebook/php-webdriver/wiki/Taking-Full-Screenshot-and-of-an-Element)
-* [Please visit the Website for complete documentation](https://shahmeeramir.com)
