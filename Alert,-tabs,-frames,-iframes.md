@@ -7,9 +7,9 @@ For more details, read `WebDriverAlert`.
 ### Waiting for the alert
 
 ```
-$this->driver->wait()->until(
+$driver->wait()->until(
   WebDriverExpectedCondition::alertIsPresent(),
-  'I am expecting an alert!',
+  'I am expecting an alert!'
 );
 ```
 
