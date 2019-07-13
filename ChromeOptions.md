@@ -16,6 +16,7 @@ ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You
     $options->addArguments(array(
       '--window-size=571,428',
     ));
+```
 ### Adding Experimental Capabilities
 ```php
     // Available capabilities:
