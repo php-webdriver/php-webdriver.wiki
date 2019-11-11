@@ -14,8 +14,16 @@
   // set the file detector
   $fileInput->setFileDetector(new LocalFileDetector());
 
-  // upload the file and submit the form
-  $fileInput->sendKeys($filePath)->submit();
+  // upload the file and immediatelly submit the form
+  $fileInput->sendKeys($filePath)
+      ->submit();
+
+  // you can also just fill the file input and submit the form later
+  $fileInput->sendKeys($filePath);
+  // ... do some other stuff in the form, then submit the whole form:
+  $form->submit(); // if form is WebDriverElement representing <form>
+
+
 ```
 
 **To upload remote hosted images you need to save them locally first:**
