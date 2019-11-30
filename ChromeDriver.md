@@ -24,7 +24,7 @@ $driver = RemoteWebDriver::create($host, $capabilities, 5000);
 After downloading the binary, you can start Chrome even without the Selenium standalone server jar:
 
 ```php
-  putenv('webdriver.chrome.driver=/path/to/chromedriver');
+  putenv('WEBDRIVER_CHROME_DRIVER=/path/to/chromedriver');
   $driver = ChromeDriver::start();
 ```
 
