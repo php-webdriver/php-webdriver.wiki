@@ -1,33 +1,30 @@
-You can find more information and download ChromeDriver in https://code.google.com/p/selenium/wiki/ChromeDriver.
-After downloading the chrome driver, we can start chrome without the selenium standalone server.
+ChromeDriver is implementation of WebDriver protocol for Chrome/Chromium browsers. You will need to download ChromeDriver executable to run tests in Chrome/Chromium from https://chromedriver.chromium.org/
+
+The binary is necessary if you run tests via Selenium standalone server or directly via ChromeDriver. 
+
+### Run test via Selenium server
+
+If you have `chromedriver.exe`/`chromedriver` in the system PATH directory path or in the same directory as Selenium server, you don't need any additional setup.
+
+However if you have `chromedriver.exe`/`chromedriver` elsewhere, you must pass path to the binary like this: 
+
+```bat
+$ java -jar selenium-server-standalone-3.141.59.jar -Dwebdriver.chrome.driver=/path/to/chromedriver.exe
+```
+
+Then initiate the browser:
 
 ```php
-  putenv("webdriver.chrome.driver=/path/to/chromedriver");
+$capabilities = DesiredCapabilities::chrome(); 
+$driver = RemoteWebDriver::create($host, $capabilities, 5000);
+```
+
+### Run tests directly via ChromeDriver
+
+After downloading the binary, you can start Chrome even without the Selenium standalone server jar:
+
+```php
+  putenv('webdriver.chrome.driver=/path/to/chromedriver');
   $driver = ChromeDriver::start();
 ```
 
-### How to get Chrome driver and set the download directory
-
-If you have `chromedriver.exe` in the path or the same directory that Selenium is running, then you don't need to set any variables. 
-
-If you have `chromedriver.exe` elsewhere, you can start Selenium with: 
-
-```bat
-$ java -jar selenium-server-standalone-2.45.0.jar -Dwebdriver.chrome.driver=/path/to/chromedriver.exe
-```
-
-Then define you capabilities:
-
-```php
-  $host = 'http://localhost:4444/wd/hub'; // this is the default
-  $capabilities = DesiredCapabilities::htmlUnitWithJS();
-  {
-    // For Chrome
-    $options = new ChromeOptions();
-    $prefs = array('download.default_directory' => 'c:/temp');
-    $options->setExperimentalOption('prefs', $prefs);
-    $capabilities = DesiredCapabilities::chrome(); 
-    $capabilities->setCapability(ChromeOptions::CAPABILITY, $options);
-  }
-  $driver = RemoteWebDriver::create($host, $capabilities, 5000);
-```
