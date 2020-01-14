@@ -13,9 +13,9 @@ ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You
 ```php
     // Available options:
     // http://peter.sh/experiments/chromium-command-line-switches/
-    $options->addArguments(array(
+    $options->addArguments([
       '--window-size=571,428',
-    ));
+    ]);
 ```
 ### Adding Experimental Capabilities
 ```php
@@ -26,10 +26,10 @@ ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You
 ### Launch with Chrome extensions
 ```php
     // Setting extensions is also optional
-    $options->addExtensions(array(
+    $options->addExtensions([
       '/path/to/chrome/extension1.crx',
       '/path/to/chrome/extension2.crx',
-    ));
+    ]);
 ```
 ### Starting Chrome with the above configuration
 ```php
