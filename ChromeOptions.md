@@ -4,6 +4,12 @@ ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You
 ```php
     $options = new ChromeOptions();
 ```
+
+### Start headless Chrome
+
+```php
+    $options->addArguments(['--headless', 'window-size=1024,768']);
+```
 ### Using a different Chrome executable
 ```php
     // Setting the binary is optional. 
@@ -36,5 +42,5 @@ ChromeOptions is the class managing the chrome capabilities in ChromeDriver. You
     $caps = DesiredCapabilities::chrome();
     $caps->setCapability(ChromeOptions::CAPABILITY, $options);
 
-    $driver = RemoteWebDriver::create($url, $caps);
+    $driver = RemoteWebDriver::create($serverUrl, $caps);
 ```
