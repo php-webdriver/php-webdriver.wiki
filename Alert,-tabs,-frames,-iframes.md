@@ -96,15 +96,8 @@ In order to interact with elements inside a frame or iframe, switch to that fram
 
 ### Switching to another frame or iframe
 
-`$my_frame` could be either
+`$my_frame` is a `WebDriverElement`, the iframe element found by `$driver->findElement($by)`.
 
-- a `string`, the name or id of the frame element, or 
-```
-$my_frame = 'id_or_name';
-$driver->switchTo()->frame($my_frame);
-```
-
-- a `WebDriverElement`, the iframe element found by `$driver->findElement($by)`.
 ```
 $my_frame = $driver->findElement(WebDriverBy::id('my_frame'));
 $driver->switchTo()->frame($my_frame);
