@@ -10,7 +10,7 @@ Here is my attempt at helping others learn to use this binding. Others out there
 $result = $driver->findElement(WebDriverBy::id('signin'))->getText();
 ```
 
-### Triggering Mouseover event (hover)
+### Triggering mouseover event (hover)
 ```php
 $element = $driver->findElement(WebDriverBy::id('some_id'));
 $driver->getMouse()->mouseMove($element->getCoordinates());
@@ -53,6 +53,8 @@ The other option is to run a Javascript snippet (scroll down to see how to do th
 
 ## Alerts, confirmations and prompts
 
+See dedicated page with [more examples](https://github.com/php-webdriver/php-webdriver/wiki/Alert,-tabs,-frames,-iframes).
+
 ### Alerts
 
 ```php
@@ -77,6 +79,8 @@ $driver->switchTo()->alert()->dismiss(); // dismiss
 ```
 
 ## Windows, tabs, frames, iframes
+
+See dedicated page with [more examples](https://github.com/php-webdriver/php-webdriver/wiki/Alert,-tabs,-frames,-iframes).
 
 ### Browser window
 
@@ -129,6 +133,8 @@ $session->switchTo()->frame($iframe); // you can also identify frame by its numb
 // Go back to the main document
 $session->switchTo()->defaultContent();  // this is the same as $session->switchTo()->frame();
 ```
+
+See [more examples](https://github.com/php-webdriver/php-webdriver/wiki/Alert,-tabs,-frames,-iframes).
 
 ## Executing JavaScript via WebDriver
 
