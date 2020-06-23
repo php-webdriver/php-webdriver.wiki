@@ -6,7 +6,7 @@ For more details, read `WebDriverAlert`.
 
 ### Waiting for the alert
 
-```
+```php
 $driver->wait()->until(
   WebDriverExpectedCondition::alertIsPresent(),
   'I am expecting an alert!'
@@ -14,25 +14,25 @@ $driver->wait()->until(
 ```
 
 ### Accepting an alert
-```
+```php
 // accepting the alert
 $driver->switchTo()->alert()->accept();
 ```
 
 ### Cancel an alert
-```
+```php
 // cancel/dismiss the alert
 $driver->switchTo()->alert()->dismiss();
 ```
 
 ### Get the message on the alert
-```
+```php
 // get the text on the alert
 $message = $driver->switchTo()->alert()->getText();
 ```
 
 ### Answering question on the alert
-```
+```php
 // send keys to the alert
 $driver->switchTo()->alert()->sendKeys($name);
 ```
@@ -41,19 +41,19 @@ $driver->switchTo()->alert()->sendKeys($name);
 
 When you click a link or a button, a new window, tab or popup might appear and you need to switch to that window to fill a form or grant the permission, etc....
 
-```
+```html
 <a href='/new_window.php' target='_blank'>
 ```
 
 Each window has an **unique window handle**, a string for WebDriver to identify the window and switch between them.
 
 ### Get the current window handle
-```
+```php
 $current_handle = $driver->getWindowHandle();
 ```
 
 ### Get all window handles
-```
+```php
 // Get all window handles available to the current webdriver session.
 // This will returns an array of string
 $handles = $driver->getWindowHandles();
@@ -61,7 +61,7 @@ $handles = $driver->getWindowHandles();
 
 ### Switch to the new window
 
-```
+```php
 // Get current window handles first:
 $windowHandlesBefore = $this->driver->getWindowHandles();
 
@@ -78,7 +78,7 @@ $driver->switchTo()->window(reset($newWindowHandle));
 Note: Do not use `end($handles)` to find the last open window, because `getWindowHandles()` [does not](https://w3c.github.io/webdriver/#get-window-handles) necessarily return window in the order in which they were opened. 
 
 ### Create a new tab or window
-```
+```php
 // using the browser shortcut to create a new tab
 $driver->getKeyboard()->sendKeys(
   array(WebDriverKeys::CONTROL, 't'),
@@ -96,22 +96,28 @@ In order to interact with elements inside a frame or iframe, switch to that fram
 
 ### Switching to another frame or iframe
 
-`$my_frame` is a `WebDriverElement`, the iframe element found by `$driver->findElement($by)`.
+`$myFrame` is a `WebDriverElement`, the iframe element found by `$driver->findElement($by)`.
 
-```
+```php
 $my_frame = $driver->findElement(WebDriverBy::id('my_frame'));
-$driver->switchTo()->frame($my_frame);
+$driver->switchTo()->frame($myFrame);
+```
+
+You can also identify frame/iframe by its identifier (number)"
+
+```php
+$driver->switchTo()->frame(1);
 ```
 
 ### Switching back to the main frame on the page
-```
+```php
 $driver->switchTo()->defaultContent();
 ```
 
 ## Get the active element
 
 Switches to the element that currently has focus within the document currently "switched to", or the body element if this cannot be detected. This matches the semantics of calling `document.activeElement` in Javascript.
-```
+```php
 $active_element = $driver->switchTo()->activeElement();
 ```
 
