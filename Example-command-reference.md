@@ -6,30 +6,37 @@ Here is my attempt at helping others learn to use this binding. Others out there
 **NOTE:** some examples below may be done shorthand, in single line chained calls from the session object, though if we wanted to perform several actions on the same element, we could save the WebDriverElement into a variable and then make subsequent calls from that element.
 
 ### Getting text of an element
-    $result = $driver->findElement(WebDriverBy::id('signin'))->getText();
-
-### Triggering MouseOver Events
+```php
+$result = $driver->findElement(WebDriverBy::id('signin'))->getText();
 ```
+
+### Triggering Mouseover event (hover)
+```php
 $element = $driver->findElement(WebDriverBy::id('some_id'));
-$driver->getMouse()->mouseMove( $element->getCoordinates() );
+$driver->getMouse()->mouseMove($element->getCoordinates());
 ```
 
 ### Clicking an element (link, checkbox, etc.)
-    $driver->findElement(WebDriverBy::id('signin'))->click();
+```php
+$driver->findElement(WebDriverBy::id('signin'))->click();
+```
 
 ### Typing into text field
-    $driver->findElement(WebDriverBy::id("element id"))->sendKeys("I want to send this");
+```php
+$driver->findElement(WebDriverBy::id("element id"))->sendKeys("I want to send this");
+```
 
 ### How to clear the existing value in text field
 
 If a text field already has a non-empty value and you want to update that field, here's how to clear the existing value:
 
-    $driver->findElement(WebDriverBy::id("element id"))->clear();
+```$driver->findElement(WebDriverBy::id("element id"))->clear();
+```
 
 This also works for editable divs.
 ### How to check if an element is visible
 
-```
+```php
 $element = $driver->findElement(WebDriverBy::id('element id'));
 if ($element->isDisplayed()) {
     // do something...
@@ -38,7 +45,7 @@ if ($element->isDisplayed()) {
 
 ### How to reload the page
 
-```
+```php
 $driver->navigate()->refresh();
 ```
 
@@ -48,28 +55,80 @@ The other option is to run a Javascript snippet (scroll down to see how to do th
 
 ### Alerts
 
-    $driver->switchTo()->alert()->dismiss(); // dismiss
-    $driver->switchTo()->alert()->getText(); // get alert text, works for confirmations and prompts
+```php
+$driver->switchTo()->alert()->dismiss(); // dismiss
+$driver->switchTo()->alert()->getText(); // get alert text, works for confirmations and prompts
+```
 
 ### Confirmations
 
-    $driver->switchTo()->alert()->accept(); // accept
-    $driver->switchTo()->alert()->dismiss(); // dismiss
+```php
+$driver->switchTo()->alert()->accept(); // accept
+$driver->switchTo()->alert()->dismiss(); // dismiss
+```
 
 ### Prompts
 
-    $driver->switchTo()->alert()->sendKeys('Test'); // enter text
-    $driver->switchTo()->alert()->accept(); // submit
+```php
+$driver->switchTo()->alert()->sendKeys('Test'); // enter text
+$driver->switchTo()->alert()->accept(); // submit
 
-    $driver->switchTo()->alert()->dismiss(); // dismiss
+$driver->switchTo()->alert()->dismiss(); // dismiss
+```
 
-## Windows
+## Windows, tabs, frames, iframes
 
-### Maximize the browser window
+### Browser window
 
-    // $driver->manage()->window()->maximum(); // old
-    // Use instead
-    $driver->manage()->window()->maximize();
+```php
+// Maximize
+$driver->manage()->window()->maximize();
+
+// Set fullscreen mode (this obviously does not have any effect in headless mode)
+$driver->manage()->window()->fullscreen(); 
+
+// Get window size
+$windowDiemensions = $this->driver->manage()->window()->getSize();
+echo 'Window dimensions: ' . $windowDiemensions->getWidth() . 'x' . $windowDiemensions->getHeight(); // output something like "Window dimensions: 800x600"
+
+// Set window size to 800x600 px
+$driver->manage()->window()->setSize(new WebDriverDimension(800, 600));
+```
+
+### Window handling
+
+#### Getting current window handle
+
+```php
+$handle = $session->getWindowHandle();
+```
+
+#### Getting all window handles as array
+
+```php
+$handles = $session->getWindowHandles(); //now can iterate through array to get desired handle
+```
+
+#### Switching to window
+
+```php
+$driver->switchTo()->window($handle);
+```
+
+### Frames, iframes
+
+```php
+// Find an iframe element
+$iframe = $session->findElement(WebDriverBy::tagName('iframe'));
+
+// Switch to iframe inside this element
+$session->switchTo()->frame($iframe); // you can also identify frame by its number (frame identifier)
+
+// Do whatever you needed to do in the frame/iframe
+
+// Go back to the main document
+$session->switchTo()->defaultContent();  // this is the same as $session->switchTo()->frame();
+```
 
 ## Executing JavaScript via WebDriver
 
@@ -119,36 +178,6 @@ $scriptResult = $session->executeAsyncScript('
 
 // $scriptResult now contains the returned text
 ```
-
-## Window handling
-
-### Getting current window handle
-
-    $handle = $session->getWindowHandle();
-
-### Getting all window handles as array
-
-    $handles = $session->getWindowHandles(); //now can iterate through array to get desired handle
-
-### Switching to window
-
-    $driver->switchTo()->window($handle);
-
-### Switch Frame
-
-    //Find an iframe
-    $iframe = $session->findElement(WebDriverBy::tagName('iframe'));
-
-    //Get the iframe id
-    $frameId = $iframe->getAttribute('id');
-
-    //Switch the driver to the iframe
-    $session->switchTo()->frame($frameId);
-    
-    <Do whatever you needed to do in the i-frame (click a link, for me)>
-
-    //Go back to the main document
-    $session->switchTo()->defaultContent(); 
 
 ### Get attribute of an element
     $title = $driver->findElement(WebDriverBy::id('signin'))->getAttribute('title');
