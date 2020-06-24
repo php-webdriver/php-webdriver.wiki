@@ -186,15 +186,37 @@ $scriptResult = $session->executeAsyncScript('
 ```
 
 ### Get attribute of an element
-    $title = $driver->findElement(WebDriverBy::id('signin'))->getAttribute('title');
+```php
+$title = $driver->findElement(WebDriverBy::id('signin'))->getAttribute('title');
+```
 
 ### Get value of an input element
 
-    $inputElement = $driver->findElement(WebDriverBy::id('username'))
-    $value = $inputElement->getAttribute('value');
+```php
+$inputElement = $driver->findElement(WebDriverBy::id('username'))
+$value = $inputElement->getAttribute('value');
+```
 
-### Take a screenshot
+## Screenshots
 
-    $filename = __DIR__ . '/myfile.png';
-    $screenshot = $driver->takeScreenshot();
-    file_put_contents($filename, $screenshot);
+### Screenshot of current view
+
+```php
+// Save to file:
+$driver->takeScreenshot('screenshot.png');
+
+// Store in variable:
+$screenshotData = $driver->takeScreenshot();
+```
+
+### Screenshot of an element
+
+```php
+$element = $driver->findElement(WebDriverBy::id('some_id'));
+
+// Save to file:
+$element->takeScreenshot('element-screenshot.png');
+
+// Store in variable:
+$elementScreenshotData = $element->takeScreenshot();
+```
