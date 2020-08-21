@@ -47,7 +47,7 @@ $driver->wait(10, 1000)->until(
 );
 ```
 
-- `visibilityOf()` - note the element must already be present in the DOM and you only waits until it became visible
+- `visibilityOf()` - note the element must already be present in the DOM and you only wait until it became visible
 ```php
 $element = $driver->findElement(WebDriverBy::id('first_name'));
 $driver->wait(10, 1000)->until(
