@@ -215,8 +215,8 @@ $screenshotData = $driver->takeScreenshot();
 $element = $driver->findElement(WebDriverBy::id('some_id'));
 
 // Save to file:
-$element->takeScreenshot('element-screenshot.png');
+$element->takeElementScreenshot('element-screenshot.png');
 
 // Store in variable:
-$elementScreenshotData = $element->takeScreenshot();
+$elementScreenshotData = $element->takeElementScreenshot();
 ```
