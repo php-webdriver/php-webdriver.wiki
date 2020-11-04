@@ -1,35 +1,35 @@
-```php
-$submitButton = $driver->findElement(WebDriverBy::id('Submit'));
-$submitButton->click();
-waitForAjax($driver); // Default is jquery same with waitForAjax($driver, 'jquery');
-//waitForAjax($driver, 'prototype');
-//waitForAjax($driver, 'dojo');
-$anotherButton = $driver->findElement(WebDriverBy::id('secondButton'));
-```
-
+Wait unit AJAX request (done using jQuery) is finished:
 
 ```php
-function waitForAjax($driver, $framework='jquery')
+
+// Declare own callable function which could be passed to `$driver->wait()->until()`.
+
+function jqueryAjaxFinished(): callable
 {
-    // javascript framework
-    switch($framework){
-        case 'jquery':
-            $code = "return jQuery.active;"; break;
-        case 'prototype':
-            $code = "return Ajax.activeRequestCount;"; break;
-        case 'dojo':
-            $code = "return dojo.io.XMLHTTPTransport.inFlight.length;"; break;
-        default:
-            throw new Exception('Not supported framework');
-    }
-
-    $driver->wait()->until(
-        function ($driver, $code) {
-            return !$driver->executeScript($code);
-        }
-    );
+    return static function ($driver): bool {
+        return $driver->executeScript('return jQuery.active === 0;');
+    };
 }
+
 ```
 
-Original article/Other solutions
-http://agilesoftwaretesting.com/?p=111
+```php
+// Somewhere in your script:
+
+$submitButton = $driver->findElement(WebDriverBy::id('Submit'));
+$submitButton->click(); // this triggers some AJAX action, which we want to wait until ut is finished
+
+// Here we pass custom callable function to `until()` method. 
+// The driver will now periodically call function `jqueryAjaxFinished()` to check whether jQuery.active returns 0.
+// It will wait until it happens and next the script continues. 
+// If the condition won't happen until timeout (by default 30 sec, could be changed in parameters of `wait()` method),
+// it will throw an exception.
+$driver->wait()->until(jqueryAjaxFinished());
+
+$anotherButton = $driver->findElement(WebDriverBy::id('secondButton')); // this button is present only after AJAX is loaded
+
+// ...
+```
+
+
+
