@@ -78,6 +78,14 @@ $driver->switchTo()->window(reset($newWindowHandle));
 Note: Do not use `end($handles)` to find the last open window, because `getWindowHandles()` [does not](https://w3c.github.io/webdriver/#get-window-handles) necessarily return window in the order in which they were opened. 
 
 ### Create a new tab or window
+
+#### In W3C protocol mode
+```php
+$driver->newWindow();
+```
+
+#### Workaround in legacy OSS protocol mode
+
 ```php
 // using the browser shortcut to create a new tab
 $driver->getKeyboard()->sendKeys(
@@ -88,6 +96,8 @@ $driver->getKeyboard()->sendKeys(
 $driver->getKeyboard()->sendKeys(
   array(WebDriverKeys::CONTROL, 'n'),
 );
+
+
 ```
 
 ## Frame, iframe
