@@ -26,7 +26,7 @@ $clipboard = $driver->executeCustomCommand(
 
 // Execute ChromeDevTools protocol command
 $result = $driver->executeCustomCommand(
-    '/session/:sessionId/chromium/send_command_and_get_result',
+    '/session/:sessionId/goog/cdp/execute',
     'POST',
     ['cmd' => 'Runtime.evaluate', 'params' => ['expression' => 'window.location.toString()']]
 );
