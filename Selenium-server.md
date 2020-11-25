@@ -28,8 +28,10 @@ java -Dwebdriver.gecko.driver="/home/john/bin/geckodriver" -jar vendor/bin/selen
 
 These options could be combined and you can define paths for both chromedriver and geckodriver.
 
+### Grid mode
+
 If you want to distribute browser sessions among multiple servers ("grid mode" - one Selenium hub and multiple Selenium nodes) please
-[refer to the documentation](https://selenium.dev/documentation/en/grid/).
+[refer to the Grid documentation](https://selenium.dev/documentation/en/grid/).
 
 ### Install server using Docker
 
