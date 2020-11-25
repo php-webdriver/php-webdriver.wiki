@@ -4,6 +4,7 @@ This page covers specifics of using php-webdriver with Chrome/Chromium browser.
 1. [Installation](#installation)
 1. [Start ChromeDriver](#start-chromedriver)
 1. [ChromeOptions](#chromeoptions)
+1. [Chrome DevTools protocol](#chrome-devtools-protocol-cdp)
 
 # Installation
 
@@ -149,4 +150,85 @@ $options->setExperimentalOption(
 
 // Set other chrome-capability
 $options->setExperimentalOption('excludeSwitches', ['disable-popup-blocking']);
+```
+
+# Chrome DevTools protocol (CDP)
+
+Using php-webdriver, you can also execute commands from [Chrome DevTools protocol](https://chromedevtools.github.io/devtools-protocol/).
+
+This may be quite useful in case you need some simple Chrome quirks (like changing user agent, manipulating geolocation etc.),
+and you still want all features and benefits of Selenium and WebDriver.
+
+Because CDP commands are executed on top of WebDriver HTTP protocol, it does not provide the benefits of CDP control
+directly via WebSockets (this is possible using [dedicated libraries](https://github.com/jakubkulhan/chrome-devtools-protocol),
+but it on the other hand works only with local Chrome and have other limitations).
+
+## Get `ChromeDevToolsDriver` class
+Implementation in php-webdriver is available via `ChromeDevToolsDriver` class.
+
+### With local Chrome
+```php
+$driver = ChromeDriver::start();
+
+$devTools = $driver->getDevTools(); // returns ChromeDevToolsDriver instance
+```
+
+
+### With remote Chrome
+```php
+$driver = RemoteWebDriver::create($serverUrl, DesiredCapabilities::chrome());
+
+$devTools = new ChromeDevToolsDriver($driver);
+```
+
+## CDP examples
+
+With `ChromeDevToolsDriver` instance in `$devTools` variable, you can execute various CDP commands.
+
+See also [official documentation](https://chromedevtools.github.io/devtools-protocol/).
+
+#### Get performance metrics
+
+```php
+$devTools->execute('Performance.enable');
+
+$metrics = $devTools->execute('Performance.getMetrics');
+```
+
+#### Emulate geolocation
+
+```php
+$coordinates = [
+    'latitude' => 50.1028,
+    'longitude' => 14.4566,
+    'accuracy' => 1,
+];
+
+$devTools->execute('Emulation.setGeolocationOverride', $coordinates);
+
+$driver->get(/* URL of webpage using geolocation */);
+```
+
+#### Set custom request header
+
+Specifies whether to always send extra HTTP headers with the requests from this page.
+
+
+```php
+$devTools->execute('Network.enable');
+$devTools->execute('Network.setExtraHTTPHeaders', ['headers' => (object) ['My-Header' => 'My-Value']]);
+
+// Following requests will include your additional headers:
+$driver->get(/* URL */);
+```
+
+#### Change user-agent
+
+Override browser user agent with the given string.
+
+```php
+$devTools->execute(
+    'Network.setUserAgentOverride',
+    ['userAgent' => 'Mozilla/5.0 (X11; Linux x86_64; rv:83.0) Gecko/20100101 Firefox/83.0']
+);
 ```
