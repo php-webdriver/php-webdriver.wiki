@@ -142,7 +142,10 @@ See [ChromeDriver documentation](https://chromedriver.chromium.org/capabilities#
 
 ```php
 // Set profile preferences
-$options->setExperimentalOption('prefs', ['enable_referrers' => false, 'intl.accept_languages' => 'cs,cs-CZ,en']);
+$options->setExperimentalOption(
+    'prefs', 
+    ['enable_referrers' => false, 'intl.accept_languages' => 'cs,cs-CZ,en']
+);
 
 // Set other chrome-capability
 $options->setExperimentalOption('excludeSwitches', ['disable-popup-blocking']);
