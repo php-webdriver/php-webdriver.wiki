@@ -48,4 +48,4 @@ $driver = RemoteWebDriver::create($host, $capabilities);
 ```
 
 ### More information
-For more information see [official grid documentation]https://www.selenium.dev/documentation/en/grid/)
+For more information see [official grid documentation](https://www.selenium.dev/documentation/en/grid/)
