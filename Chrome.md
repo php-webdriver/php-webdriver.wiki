@@ -3,6 +3,7 @@ This page covers specifics of using php-webdriver with Chrome/Chromium browser.
 # Contents
 1. [Installation](#installation)
 1. [Start ChromeDriver](#start-chromedriver)
+1. [ChromeOptions](#chromeoptions)
 
 # Installation
 
@@ -56,8 +57,8 @@ Now start your PHP script in another terminal window:
 
 ```php
 // my-test.php
-$host = 'http://localhost:4444';
-$driver = RemoteWebDriver::create($host, DesiredCapabilities::chrome());
+$serverUrl = 'http://localhost:4444'; // if you don't start chromedriver with "--port=4444" as above, default port will be 9515
+$driver = RemoteWebDriver::create($serverUrl, DesiredCapabilities::chrome());
 ```
 
 ```sh
@@ -67,3 +68,82 @@ $ php my-test.php
 ## Run test via Selenium server (grid) or in Docker
 
 If you want to run your browser instances remotely (for example as a grid on CI server) or you want to start specific version of browser/Selenium in Docker, see [Selenium server wiki page](https://github.com/php-webdriver/php-webdriver/wiki/Selenium-server).
+
+# ChromeOptions
+
+ChromeOptions is class managing additional capabilities specific to ChromeDriver. As such, those options are relevant only for Chromium-based browsers. The class has convenient methods for setting ChromeDriver-specific capabilities.
+
+Full documentation of available ChromeOptions is available [official ChromeDriver homepage](https://chromedriver.chromium.org/capabilities).
+
+Below find a few examples how to set and use ChromeOptions in php-webdriver:
+
+### General usage
+
+```php
+// Create an instance of ChromeOptions:
+$options = new ChromeOptions();
+
+// Set options to $options, see examples bellow
+$options->addArguments(...);
+
+// Create $capabilitites and start new browser instance with configuration from ChromeOptions
+$capabilitites = DesiredCapabilities::chrome();
+$capabilitites->setCapability(ChromeOptions::CAPABILITY_W3C, $options);
+
+$driver = RemoteWebDriver::create($serverUrl, $capabilitites);
+```
+
+### Using a Chrome executable in a non-standard location
+
+```php
+$options->setBinary('/home/user/Downloads/my_chrome_binary');
+```
+
+### Add command-line arguments
+
+Add command-line arguments to use when starting Chrome using `addArguments()` .
+
+See [full list of Chrome arguments](https://peter.sh/experiments/chromium-command-line-switches/).
+
+#### Start Chrome in headless mode
+```php
+$options->addArguments(['--headless']);
+```
+
+#### Start with predefined window size
+```php
+$options->addArguments(['window-size=1024,768']);
+```
+
+#### Start maximized
+```php
+$options->addArguments(['start-maximized']);
+```
+
+### Start with extension
+```php
+
+// Load extension from crx file
+$options->addExtensions([
+    '/path/to/chrome/extension1.crx',
+    '/path/to/chrome/extension2.crx',
+]);
+
+// Load base-64 extension from string
+$options->addEncodedExtensions([$base64EncodedExtension]);
+
+```
+
+### Add other capabilities, profile preferences etc.
+
+Other options, not exposed via ChromeOptions, could be set using `setExperimentalOption()`.
+
+See [ChromeDriver documentation](https://chromedriver.chromium.org/capabilities#TOC-Recognized-capabilities) for list of all options.
+
+```php
+// Set profile preferences
+$options->setExperimentalOption('prefs', ['enable_referrers' => false, 'intl.accept_languages' => 'cs,cs-CZ,en']);
+
+// Set other chrome-capability
+$options->setExperimentalOption('excludeSwitches', ['disable-popup-blocking']);
+```
