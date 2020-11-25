@@ -10,6 +10,7 @@ Welcome to php-webdriver. Here are some useful resources to help you get started
 * [Alert, window tabs, frames and iframes](https://github.com/facebook/php-webdriver/wiki/Alert,-tabs,-frames,-iframes)
 * [Select, checkboxes, radio buttons](https://github.com/facebook/php-webdriver/wiki/Select,-checkboxes,-radio-buttons) - dealing with <select>, checkboxes or radio buttons using prepared helper classes
 * [How to work with Ajax](https://github.com/facebook/php-webdriver/wiki/How-to-work-with-AJAX-(jQuery,-Prototype,-Dojo)) - in jQuery, Dojo, Prototype
+* [File uploads](https://github.com/php-webdriver/php-webdriver/wiki/Upload-a-file) - how to work with `<input type=file>`
 
 ### Advanced usage
 * [Selenium server](https://github.com/php-webdriver/php-webdriver/wiki/Selenium-server) - using standalone Selenium server to execute tests 
