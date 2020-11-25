@@ -163,18 +163,16 @@ Because CDP commands are executed on top of WebDriver HTTP protocol, it does not
 directly via WebSockets (this is possible using [dedicated libraries](https://github.com/jakubkulhan/chrome-devtools-protocol),
 but it on the other hand works only with local Chrome and have other limitations).
 
-## Get `ChromeDevToolsDriver` class
-Implementation in php-webdriver is available via `ChromeDevToolsDriver` class.
+## Create an instance of `ChromeDevToolsDriver` class
 
-### With local Chrome
+#### With local Chrome
 ```php
 $driver = ChromeDriver::start();
 
 $devTools = $driver->getDevTools(); // returns ChromeDevToolsDriver instance
 ```
 
-
-### With remote Chrome
+#### With remote Chrome
 ```php
 $driver = RemoteWebDriver::create($serverUrl, DesiredCapabilities::chrome());
 
@@ -206,7 +204,7 @@ $coordinates = [
 
 $devTools->execute('Emulation.setGeolocationOverride', $coordinates);
 
-$driver->get(/* URL of webpage using geolocation */);
+$driver->get(/* URL of webpage which uses geolocation */);
 ```
 
 #### Set custom request header
