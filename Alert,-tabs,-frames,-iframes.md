@@ -67,7 +67,8 @@ $windowHandlesBefore = $this->driver->getWindowHandles();
 
 // Here do some event which opens new tab/window, like click to link etc.
 
-// Then get list of the new window handles and find out which window is the new one:
+// Then get list of the new window handles and find out which window is the new one.
+// Do not use end($handles)! See note below.
 $windowHandlesAfter = $this->driver->getWindowHandles();
 $newWindowHandle = array_diff($windowHandlesAfter, $windowHandlesBefore);
 
@@ -75,14 +76,21 @@ $newWindowHandle = array_diff($windowHandlesAfter, $windowHandlesBefore);
 $driver->switchTo()->window(reset($newWindowHandle));
 ```
 
-Note: Do not use `end($handles)` to find the last open window, because `getWindowHandles()` [does not](https://w3c.github.io/webdriver/#get-window-handles) necessarily return window in the order in which they were opened. 
+Note: **Do not use `end($handles)` to find the last open window**, because `getWindowHandles()` [does not](https://w3c.github.io/webdriver/#get-window-handles) necessarily return window in the order in which they were opened. 
 
 ### Create a new tab or window
 
-#### In W3C protocol mode
+#### In W3C protocol mode (recommended)
 ```php
-$driver->newWindow();
+// Default behavior, without specifying window type
+$driver->switchTo()->newWindow();
+
+// Try to open new window
+$driver->switchTo()->newWindow(WebDriverTargetLocator::WINDOW_TYPE_WINDOW);
+// Try to open new tab
+$driver->switchTo()->newWindow(WebDriverTargetLocator::WINDOW_TYPE_TAB);
 ```
+Note the browser may not open the desired window type (tab or window) if it doesn't support it, and may open different supported type instead.
 
 #### Workaround in legacy OSS protocol mode
 
