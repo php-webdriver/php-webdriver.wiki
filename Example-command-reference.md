@@ -103,21 +103,31 @@ $driver->manage()->window()->setSize(new WebDriverDimension(800, 600));
 
 #### Getting current window handle
 
+"Window handle" is unique identifier of every top-level browsing context (window or tab).
+
 ```php
 $handle = $session->getWindowHandle();
 ```
 
-#### Getting all window handles as array
+#### Getting all window handles
 
 ```php
-$handles = $session->getWindowHandles(); //now can iterate through array to get desired handle
+$handles = $session->getWindowHandles();
 ```
 
-#### Switching to window
+#### Switching to window by its handle
 
 ```php
 $driver->switchTo()->window($handle);
 ```
+
+#### Open a new tab or window
+
+```php
+$driver->switchTo()->newWindow(); // window type (new tab or new window) could be passed as optional argument
+```
+
+See [more details and examples](https://github.com/php-webdriver/php-webdriver/wiki/Alert,-tabs,-frames,-iframes#window-tab) on window handling.
 
 ### Frames, iframes
 
