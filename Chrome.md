@@ -10,9 +10,9 @@ This page covers specifics of using php-webdriver with Chrome/Chromium browser.
 
 First you need to install Chrome / Chromium browser. However this is not enough, each supported browser needs also its *browser driver*, in this case it is *ChromeDriver*. Browser driver is a binary file which enables the browser to be controlled using WebDriver protocol.
 
-To use ChromeDriver, you will need to [download `chromedriver` executable](https://chromedriver.chromium.org/). Make sure path to `chromedriver` is in your system PATH, so that you can easily start it. See official [Selenium documentation covering PATH setup](https://www.selenium.dev/documentation/en/webdriver/driver_requirements/). 
+To use ChromeDriver, you will need to [download `chromedriver` executable](https://chromedriver.chromium.org/). Make sure the path to `chromedriver` is in your system PATH, so that you can easily start it. See official [Selenium documentation covering PATH setup](https://www.selenium.dev/documentation/en/webdriver/driver_requirements/). 
 
-ℹ️ Chromedriver may be available in some Linux distributions (for example as `chromium-chromedriver` package in Ubuntu), so you can install lates version using your system package manager.
+ℹ️ Chromedriver may be available in some Linux distributions (for example as `chromium-chromedriver` package in Ubuntu), so you can install the latest version using your system package manager.
 
 ⚠️ Make sure you have compatible version of Chrome and ChromeDriver. If your tests started to suddenly fail, it may be possible your Chrome was auto-updated and your ChromeDriver is no longer compatible.
 
