@@ -14,7 +14,7 @@ To use ChromeDriver, you will need to [download `chromedriver` executable](https
 
 ℹ️ Chromedriver may be available in some Linux distributions (for example as `chromium-chromedriver` package in Ubuntu), so you can install the latest version using your system package manager.
 
-⚠️ Make sure you have compatible version of Chrome and ChromeDriver. If your tests started to suddenly fail, it may be possible your Chrome was auto-updated and your ChromeDriver is no longer compatible.
+⚠️ Make sure you have compatible version of Chrome and ChromeDriver (the major version number must match, for example Chrome 86.x needs ChromeDriver 86.x). If your tests started to suddenly fail, it may be possible your Chrome was auto-updated and your ChromeDriver is no longer compatible and needs to be updated to the latest version as well.
 
 # Start ChromeDriver
 
