@@ -30,10 +30,11 @@ $driver->findElement(WebDriverBy::id("element id"))->sendKeys("I want to send th
 
 If a text field already has a non-empty value and you want to update that field, here's how to clear the existing value:
 
-```$driver->findElement(WebDriverBy::id("element id"))->clear();
+```php
+$driver->findElement(WebDriverBy::id("element id"))->clear();
 ```
-
 This also works for editable divs.
+
 ### How to check if an element is visible
 
 ```php
@@ -49,7 +50,30 @@ if ($element->isDisplayed()) {
 $driver->navigate()->refresh();
 ```
 
-The other option is to run a Javascript snippet (scroll down to see how to do this). More methods related to navigation can be found [here](https://github.com/facebook/php-webdriver/blob/0b7141daf1dcad189b2de61ca2489e4b29e8b1ad/lib/WebDriverNavigation.php).
+More methods related to navigation can be found in [WebDriverNavigation](https://github.com/php-webdriver/php-webdriver/blob/main/lib/WebDriverNavigation.php) class.
+
+### Interacting with special form elements (`<select>`, checkboxes, radio buttons)
+
+Php-webdriver contain helper classes to simplify interaction with these form elements.
+
+```php
+$selectElement = $driver->findElement(WebDriverBy::name('language-select'));
+$select = new WebDriverSelect($selectElement); // use WebDriverRadio for radio buttons or WebDriverCheckboxes for check boxes
+
+// Get value of first selected option:
+echo $select->getFirstSelectedOption()->getText();
+
+// Get all selected options - useful when dealing with multi-select
+$selectedOptions = $select->getAllSelectedOptions();
+
+// Select option
+$select->selectByValue('fr');
+$select->selectByIndex(1);
+$select->selectByVisibleText('Czech');
+$select->selectByVisiblePartialText('UK');
+```
+
+See wiki page [Select, checkboxes, radio-buttons](https://github.com/php-webdriver/php-webdriver/wiki/Select,-checkboxes,-radio-buttons) for more details and examples.
 
 ## Alerts, confirmations and prompts
 
