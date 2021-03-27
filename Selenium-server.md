@@ -46,7 +46,7 @@ $host = 'http://localhost:4444/wd/hub'; // for selenium server version 2.x or 3.
 $host = 'http://localhost:4444'; // for selenium server version 4.x
 
 $desiredCapabilities = DesiredCapabilities::chrome(); // or DesiredCapabilities::firefox(); etcv.
-$driver = RemoteWebDriver::create($host, $capabilities);
+$driver = RemoteWebDriver::create($host, $desiredCapabilities);
 ```
 
 ### More information
