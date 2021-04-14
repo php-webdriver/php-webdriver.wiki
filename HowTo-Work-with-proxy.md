@@ -33,3 +33,5 @@ For example to start local mitmproxy which will forward requests to remote proxy
 ```sh
 mitmproxy --mode upstream:https://hostname:port --upstream-auth username:password
 ```
+
+This will start proxy on `localhost:8080` (use `$proxyUrl = 'localhost:8080'` as per example above).
