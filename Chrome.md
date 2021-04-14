@@ -160,8 +160,7 @@ This may be quite useful in case you need some simple Chrome quirks (like changi
 and you still want all features and benefits of Selenium and WebDriver.
 
 Because CDP commands are executed on top of WebDriver HTTP protocol, it does not provide the benefits of CDP control
-directly via WebSockets (this is possible using [dedicated libraries](https://github.com/jakubkulhan/chrome-devtools-protocol),
-but it on the other hand works only with local Chrome and have other limitations).
+directly via WebSockets (for example binding to CDP events). This is possible using [dedicated libraries](https://github.com/jakubkulhan/chrome-devtools-protocol), but this on the other hand works only with local Chrome and have other limitations.
 
 ## Create an instance of `ChromeDevToolsDriver` class
 
