@@ -52,12 +52,12 @@ If you want to run your browser instances remotely (for example as a grid on CI 
 
 # Firefox Options
 
-FirefoxOptions are capabilities specific to Firefox. Unlike for [ChromeOptions](https://github.com/php-webdriver/php-webdriver/wiki/Chrome#chromeoptions), php-webdriver currently does not have language-level class to set these capabilities. But there is no need to worry, they could be easily set directly, as part of DesiredCapabilities using `moz:firefoxOptions` capability.
+FirefoxOptions are capabilities specific to Firefox. Unlike for [ChromeOptions](https://github.com/php-webdriver/php-webdriver/wiki/Chrome#chromeoptions), php-webdriver currently does not have language-level class to set these capabilities. But there is no need to worry, they could be easily set directly, as part of DesiredCapabilities.
 
 ```php
 $capabilities = DesiredCapabilities::firefox();
 $capabilities->setCapability(
-    'moz:firefoxOptions',
+    FirefoxOptions::CAPABILITY, // 'moz:firefoxOptions'
     [/* list of firefoxOptions, see examples below */]
 );
 
@@ -69,7 +69,7 @@ You can find [full list of available firefoxOptions](https://developer.mozilla.o
 #### Start Firefox in headless mode
 ```php
 $capabilities->setCapability(
-    'moz:firefoxOptions',
+    FirefoxOptions::CAPABILITY,
     ['args' => ['-headless']]
 );
 ```
@@ -80,7 +80,7 @@ Default value of `about:config` entries (Firefox preferences) could be modified 
 
 ```php
 $capabilities->setCapability(
-    'moz:firefoxOptions',
+    FirefoxOptions::CAPABILITY,
     [
         'prefs' => [
             'javascript.options.showInConsole' => false,
@@ -95,7 +95,7 @@ More information about the preferences can by found in [Firefox documentation](h
 ### Using a Firefox executable in a non-standard location
 ```php
 $capabilities->setCapability(
-    'moz:firefoxOptions',
+    FirefoxOptions::CAPABILITY,
     ['binary => '/home/user/Downloads/firefox-esr']
 );
 ```
