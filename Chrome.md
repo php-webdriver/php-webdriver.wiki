@@ -48,10 +48,10 @@ $driver = ChromeDriver::start();
 
 ## Start `chromedriver` binary manually
 
-In this case you start chromedriver instance by yourself. It must be kept running while you start your tests. This scenario is suitable when you want to adjust the way chromedriver is started (for example the port number) or when you want to define the browser using DesiredCapabilities object.
+In this case you start chromedriver instance by yourself. It must be kept running while you start your tests. This scenario is suitable when you want to adjust the way chromedriver is started (for example the port number) or when you want to define the browser using `DesiredCapabilities object.
 
 ```sh
-$ chromedriver --port=4444
+$ chromedriver --port=4444 # or chromedriver.exe on Windows
 ```
 
 Now start your PHP script in another terminal window:
