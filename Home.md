@@ -16,4 +16,4 @@ Welcome to php-webdriver. Here are some useful resources to help you get started
 ### Advanced usage
 * [Selenium server](https://github.com/php-webdriver/php-webdriver/wiki/Selenium-server) - using standalone Selenium server to execute tests 
 * [ChromeOptions](https://github.com/php-webdriver/php-webdriver/wiki/Chrome#chromeoptions), [Chrome DevTools protocol](https://github.com/php-webdriver/php-webdriver/wiki/Chrome#chrome-devtools-protocol-cdp) - features specific to Chrome
-* [FirefoxOptions](https://github.com/php-webdriver/php-webdriver/wiki/Firefox#firefox-options), [FirefoxProfile](https://github.com/php-webdriver/php-webdriver/wiki/Firefox#firefox-profile)  - features specific to Firefox
+* [FirefoxOptions](https://github.com/php-webdriver/php-webdriver/wiki/Firefox#firefoxoptions), [FirefoxProfile](https://github.com/php-webdriver/php-webdriver/wiki/Firefox#firefox-profile)  - features specific to Firefox

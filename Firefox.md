@@ -3,7 +3,7 @@ This page covers specifics of using php-webdriver with [Firefox browser](https:/
 # Contents
 1. [Installation](#installation)
 1. [Start Geckodriver](#start-geckodriver)
-1. [Firefox Options](#firefox-options)
+1. [FirefoxOptions](#firefoxoptions)
 1. [Firefox Profile](#firefox-profile)
 
 # Installation
@@ -48,30 +48,38 @@ $ php my-test.php
 
 ## Run test via Selenium server (grid) or in Docker
 
-If you want to run your browser instances remotely (for example as a grid on CI server) or you want to start specific version of browser/Selenium in Docker, see [Selenium server wiki page](https://github.com/php-webdriver/php-webdriver/wiki/Selenium-server).
+If you want to run your browser instances remotely (for example as a grid on CI server) or you want to start specific 
+version of browser/Selenium in Docker, see [Selenium server wiki page](https://github.com/php-webdriver/php-webdriver/wiki/Selenium-server).
 
-# Firefox Options
+# FirefoxOptions
 
-FirefoxOptions are capabilities specific to Firefox. Unlike for [ChromeOptions](https://github.com/php-webdriver/php-webdriver/wiki/Chrome#chromeoptions), php-webdriver currently does not have language-level class to set these capabilities. But there is no need to worry, they could be easily set directly, as part of DesiredCapabilities.
+For managing Firefox-specific capabilities, you can use `FirefoxOptions` class.
+
+Full list of [available firefoxOptions](https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions) could be found in Mozilla documentation.
+
+See below for examples how to set and use FirefoxOptions in php-webdriver:
+
+### General usage
 
 ```php
-$capabilities = DesiredCapabilities::firefox();
-$capabilities->setCapability(
-    FirefoxOptions::CAPABILITY, // 'moz:firefoxOptions'
-    [/* list of firefoxOptions, see examples below */]
-);
+// Create an instance of FirefoxOptions:
+$firefoxOptions = new FirefoxOptions();
 
-$driver = RemoteWebDriver::create($serverUrl, $capabilitites);
+// Configure $firefoxOptions, see examples bellow
+$firefoxOptions->addArguments([/*...*/]);
+$firefoxOptions->setPreference('example.preference', 'value');
+
+// Create $capabilities and there configuration from FirefoxOptions
+$capabilities = DesiredCapabilities::firefox();
+$capabilities->setCapability(FirefoxOptions::CAPABILITY, $firefoxOptions);
+
+// Start the browser
+$driver = RemoteWebDriver::create($serverUrl, $capabilities);
 ```
 
-You can find [full list of available firefoxOptions](https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions) In Mozilla documentation, also see most common examples below.
-
-#### Start Firefox in headless mode
+### Start Firefox in headless mode
 ```php
-$capabilities->setCapability(
-    FirefoxOptions::CAPABILITY,
-    ['args' => ['-headless']]
-);
+$firefoxOptions->addArguments(['-headless']);
 ```
 
 ### Set Firefox preferences (`about:config`)
@@ -79,42 +87,45 @@ $capabilities->setCapability(
 Default value of `about:config` entries (Firefox preferences) could be modified using `prefs` field:
 
 ```php
-$capabilities->setCapability(
-    FirefoxOptions::CAPABILITY,
-    [
-        'prefs' => [
-            'javascript.options.showInConsole' => false,
-            'dom.ipc.processCount' => 4,
-        ],
-    ]
-);
+$firefoxOptions->setPreference('javascript.options.showInConsole', false);
+$firefoxOptions->setPreference('dom.ipc.processCount', 4);
 ```
 
 More information about the preferences can by found in [Firefox documentation](http://kb.mozillazine.org/About:config_entries).
 
 ### Using a Firefox executable in a non-standard location
 ```php
-$capabilities->setCapability(
-    FirefoxOptions::CAPABILITY,
-    ['binary => '/home/user/Downloads/firefox-esr']
-);
+$firefoxOptions->setOption('binary', '/home/user/Downloads/firefox-esr');
 ```
 
 # Firefox Profile
 
 Another option how to adjust Firefox behavior is to use custom profile. This profile is transferred to the target machine where Firefox runs.
 
-This could be used to start Firefox with some extension, however, this feature is not yet implemented, see pull request [#596](https://github.com/php-webdriver/php-webdriver/pull/596)
+Firefox Profile could be used to start Firefox with installed extensions, however, this feature is not yet implemented
+(see pull request [#596](https://github.com/php-webdriver/php-webdriver/pull/596)).
 
 ### Create an instance of FirefoxProfile
 
 ```php
 $profile = new FirefoxProfile();
+$profile->addExtension('...');
 $profile->setPreference('...', '...');
 ```
 
 ### Start Firefox with the profile
 
+```php
+$firefoxOptions = new FirefoxOptions();
+$firefoxOptions->setPreference('profile', $profile->encode());
+
+$capabilities = DesiredCapabilities::firefox();
+$capabilities->setCapability(FirefoxOptions::CAPABILITY, $firefoxOptions);
+
+$driver = RemoteWebDriver::create('http://localhost:4444', $capabilities);
+```
+
+The same is also possible using legacy `FirefoxDriver::PROFILE` capability:
 ```php
 $capabilities = DesiredCapabilities::firefox();
 $capabilities->setCapability(FirefoxDriver::PROFILE, $profile);

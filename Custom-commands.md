@@ -3,7 +3,7 @@ Since version 1.8.0, php-webdriver allows sending custom commands to the remote 
 This is useful for eg. vendor-specific commands, which are not part of the [W3C WebDriver standard](https://w3c.github.io/webdriver/) and are only available in specific browsers, or for commands which were not yet implemented in this library.
 
 ```php
-$driver = RemoteWebDriver::create($host, $capabilitites);
+$driver = RemoteWebDriver::create($host, $capabilities);
 
 // Execute Mozilla vendor-specific print command
 $driver->executeCustomCommand(

@@ -76,28 +76,29 @@ ChromeOptions is class managing additional capabilities specific to ChromeDriver
 
 Full documentation of available ChromeOptions is available [official ChromeDriver homepage](https://chromedriver.chromium.org/capabilities).
 
-Below find a few examples how to set and use ChromeOptions in php-webdriver:
+See below for examples how to set and use ChromeOptions in php-webdriver:
 
 ### General usage
 
 ```php
 // Create an instance of ChromeOptions:
-$options = new ChromeOptions();
+$chromeOptions = new ChromeOptions();
 
-// Set options to $options, see examples bellow
-$options->addArguments(...);
+// Configure $chromeOptions, see examples bellow
+$chromeOptions->addArguments(...);
 
-// Create $capabilitites and start new browser instance with configuration from ChromeOptions
-$capabilitites = DesiredCapabilities::chrome();
-$capabilitites->setCapability(ChromeOptions::CAPABILITY_W3C, $options);
+// Create $capabilities and there configuration from ChromeOptions
+$capabilities = DesiredCapabilities::chrome();
+$capabilities->setCapability(ChromeOptions::CAPABILITY_W3C, $chromeOptions);
 
-$driver = RemoteWebDriver::create($serverUrl, $capabilitites);
+// Start the browser
+$driver = RemoteWebDriver::create($serverUrl, $capabilities);
 ```
 
 ### Using a Chrome executable in a non-standard location
 
 ```php
-$options->setBinary('/home/user/Downloads/my_chrome_binary');
+$chromeOptions->setBinary('/home/user/Downloads/my_chrome_binary');
 ```
 
 ### Add command-line arguments
@@ -108,30 +109,30 @@ See [full list of Chrome arguments](https://peter.sh/experiments/chromium-comman
 
 #### Start Chrome in headless mode
 ```php
-$options->addArguments(['--headless']);
+$chromeOptions->addArguments(['--headless']);
 ```
 
 #### Start with predefined window size
 ```php
-$options->addArguments(['window-size=1024,768']);
+$chromeOptions->addArguments(['window-size=1024,768']);
 ```
 
 #### Start maximized
 ```php
-$options->addArguments(['start-maximized']);
+$chromeOptions->addArguments(['start-maximized']);
 ```
 
 ### Start with extension
 ```php
 
 // Load extension from crx file
-$options->addExtensions([
+$chromeOptions->addExtensions([
     '/path/to/chrome/extension1.crx',
     '/path/to/chrome/extension2.crx',
 ]);
 
 // Load base-64 extension from string
-$options->addEncodedExtensions([$base64EncodedExtension]);
+$chromeOptions->addEncodedExtensions([$base64EncodedExtension]);
 
 ```
 
@@ -143,13 +144,13 @@ See [ChromeDriver documentation](https://chromedriver.chromium.org/capabilities#
 
 ```php
 // Set profile preferences
-$options->setExperimentalOption(
+$chromeOptions->setExperimentalOption(
     'prefs', 
     ['enable_referrers' => false, 'intl.accept_languages' => 'cs,cs-CZ,en']
 );
 
 // Set other chrome-capability
-$options->setExperimentalOption('excludeSwitches', ['disable-popup-blocking']);
+$chromeOptions->setExperimentalOption('excludeSwitches', ['disable-popup-blocking']);
 ```
 
 # Chrome DevTools protocol (CDP)
