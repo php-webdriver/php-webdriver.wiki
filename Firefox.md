@@ -20,11 +20,32 @@ To use Geckodriver, you will need to [download `geckodriver`/`geckodriver.exe` e
 
 As with other browsers, there are multiple ways how to start Geckodriver instance, each suitable for different scenario.
 
-<!-- 
 ## Start directly using `FirefoxDriver` class
 
-Not implemented
--->
+In this case php-webdriver takes care of starting and setting up geckodriver process. This is suitable for simple cases, when you run the browser locally on your computer.
+
+If you installed geckodriver in your system PATH, you can start it like this without any additional steps:
+
+```php
+$driver = FirefoxDriver::start();
+$driver->get('https://google.com');
+```
+When geckodriver binary is installed elsewhere, define path to the binary using `WEBDRIVER_FIREFOX_DRIVER` environment variable:
+
+```php
+putenv('WEBDRIVER_FIREFOX_DRIVER=/path/to/geckodriver');
+$driver = FirefoxDriver::start();
+```
+
+Or you can define the environment variable before starting the PHP script:
+```sh
+$ export WEBDRIVER_FIREFOX_DRIVER=/path/to/geckodriver
+$ php my-test.php
+```
+```php
+// my-test.php
+$driver = FirefoxDriver::start();
+```
 
 ## Start `geckodriver` binary manually
 
@@ -69,12 +90,12 @@ $firefoxOptions = new FirefoxOptions();
 $firefoxOptions->addArguments([/*...*/]);
 $firefoxOptions->setPreference('example.preference', 'value');
 
-// Create $capabilities and there configuration from FirefoxOptions
+// Create $capabilities and add configuration from FirefoxOptions
 $capabilities = DesiredCapabilities::firefox();
 $capabilities->setCapability(FirefoxOptions::CAPABILITY, $firefoxOptions);
 
 // Start the browser
-$driver = RemoteWebDriver::create($serverUrl, $capabilities);
+$driver = RemoteWebDriver::create($serverUrl, $capabilities); // you could also be using FirefoxDriver::start
 ```
 
 ### Start Firefox in headless mode
