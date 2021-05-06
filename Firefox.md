@@ -45,6 +45,11 @@ $ php my-test.php
 ```php
 // my-test.php
 $driver = FirefoxDriver::start();
+
+// ... your code
+
+// Don't forget to always call quit() at the end so that the geckodriver process is terminated
+$driver->quit();
 ```
 
 ## Start `geckodriver` binary manually

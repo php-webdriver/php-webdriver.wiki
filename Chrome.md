@@ -44,6 +44,11 @@ $ php my-test.php
 ```php
 // my-test.php
 $driver = ChromeDriver::start();
+
+// ... your code
+
+// Don't forget to always call quit() at the end so that the chromedriver process is terminated
+$driver->quit();
 ```
 
 ## Start `chromedriver` binary manually
