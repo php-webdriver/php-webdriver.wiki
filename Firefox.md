@@ -99,8 +99,11 @@ $firefoxOptions->setPreference('example.preference', 'value');
 $capabilities = DesiredCapabilities::firefox();
 $capabilities->setCapability(FirefoxOptions::CAPABILITY, $firefoxOptions);
 
-// Start the browser
-$driver = RemoteWebDriver::create($serverUrl, $capabilities); // you could also be using FirefoxDriver::start
+// Start the browser with $capabilities
+// A) When using RemoteWebDriver::create()
+$driver = RemoteWebDriver::create($serverUrl, $capabilities);
+// B) When using FirefoxDriver::start to start local Geckodriver
+$driver = FirefoxDriver::start($capabilities);
 ```
 
 ### Start Firefox in headless mode

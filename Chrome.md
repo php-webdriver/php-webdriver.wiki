@@ -89,15 +89,18 @@ See below for examples how to set and use ChromeOptions in php-webdriver:
 // Create an instance of ChromeOptions:
 $chromeOptions = new ChromeOptions();
 
-// Configure $chromeOptions, see examples bellow
+// Configure $chromeOptions, see examples bellow:
 $chromeOptions->addArguments(...);
 
-// Create $capabilities and there configuration from ChromeOptions
+// Create $capabilities and add configuration from ChromeOptions
 $capabilities = DesiredCapabilities::chrome();
 $capabilities->setCapability(ChromeOptions::CAPABILITY_W3C, $chromeOptions);
 
-// Start the browser
+// Start the browser with $capabilities
+// A) When using RemoteWebDriver::create()
 $driver = RemoteWebDriver::create($serverUrl, $capabilities);
+// B) When using ChromeDriver::start to start local Chromedriver
+$driver = ChromeDriver::start($capabilities);
 ```
 
 ### Using a Chrome executable in a non-standard location
