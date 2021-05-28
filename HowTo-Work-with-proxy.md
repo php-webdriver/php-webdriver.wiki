@@ -14,7 +14,7 @@ $capabilities = new DesiredCapabilities(
             'httpProxy' => $proxyUrl,
             'sslProxy' => $proxyUrl,
     ],
-];
+]);
 $driver = RemoteWebDriver::create($seleniumServerUrl, $capabilities);
 ```
 
