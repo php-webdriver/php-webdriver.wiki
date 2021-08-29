@@ -254,3 +254,8 @@ $element->takeElementScreenshot('element-screenshot.png');
 // Store in variable:
 $elementScreenshotData = $element->takeElementScreenshot();
 ```
+
+## Custom commands
+
+Php-webdriver also allows sending any [custom command](https://github.com/php-webdriver/php-webdriver/wiki/Custom-commands).
+This may be useful for some browser specific commands, which are not directly implemented in php-webdriver.
