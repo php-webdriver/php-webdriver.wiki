@@ -13,6 +13,18 @@ $result = $driver->get('https://www.google.com/');
 
 ## Working with elements
 
+### Locating an element
+
+```php
+// Locate single element:
+$element = $driver->findElement(WebDriverBy::cssSelector('div.header'));
+
+// Locate multiple elements:
+$elements = $driver->findElements(WebDriverBy::cssSelector('ul.foo > li'));
+```
+
+Read more information on dedicated wiki page [Locating an element](https://github.com/php-webdriver/php-webdriver/wiki/Locating-an-element).
+
 ### Get text of an element
 ```php
 $result = $driver->findElement(WebDriverBy::id('sign-in'))->getText();
@@ -51,7 +63,7 @@ $driver->findElement(WebDriverBy::id('sign-in'))->click();
 ### Type into text field (input, textarea...)
 
 ```php
-$driver->findElement(WebDriverBy::id('element id'))->sendKeys('I want to send this');
+$driver->findElement(WebDriverBy::id('element id'))->sendKeys('I want to type this');
 ```
 
 ### Clear the existing value in text field
@@ -130,7 +142,7 @@ $driver->findElement(WebDriverBy::name('submit'))
 
 ## Alerts, confirmations and prompts
 
-See dedicated page with [more examples](https://github.com/php-webdriver/php-webdriver/wiki/Alert,-tabs,-frames,-iframes).
+See dedicated wiki page with [more examples](https://github.com/php-webdriver/php-webdriver/wiki/Alert,-tabs,-frames,-iframes).
 
 ### Alerts
 

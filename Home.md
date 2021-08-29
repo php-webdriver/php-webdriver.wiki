@@ -6,7 +6,7 @@ Welcome to php-webdriver. Here are some useful resources to help you get started
 * [Example command reference](https://github.com/facebook/php-webdriver/wiki/Example-command-reference) - list of php-webdriver commands
 
 ### Specific use-cases and howtos
-* [Finding an element](https://github.com/facebook/php-webdriver/wiki/Finding-an-element) using different strategies (css selector, xPath etc.)
+* [Locating an element](https://github.com/facebook/php-webdriver/wiki/Locating-an-element) using different strategies (css selector, xPath etc.)
 * [How to wait](https://github.com/facebook/php-webdriver/wiki/HowTo-Wait) - waiting on page load, element appearance, form submit etc.
 * [Alert, window tabs, frames and iframes](https://github.com/facebook/php-webdriver/wiki/Alert,-tabs,-frames,-iframes)
 * [Select, checkboxes, radio buttons](https://github.com/facebook/php-webdriver/wiki/Select,-checkboxes,-radio-buttons) - dealing with `<select>`, checkboxes or radio buttons using prepared helper classes

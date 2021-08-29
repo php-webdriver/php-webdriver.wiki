@@ -1,9 +1,11 @@
-Finding an element on webpage is one of the most used operation when using Selenium. There are several ways how to accomplish this with php-webdriver.
+Locating an element on webpage is one of the most used operation when using Selenium.
+There are several ways how to accomplish this with php-webdriver.
 
 (When used in examples below, consider `$driver` as an instance of `RemoteWebDriver`.)
 
 ## Locators
-There are several mechanisms of locating element listed below.
+There are several locator strategies for locating an element which could be used in php-webdriver.
+
 To use the locator, you must create its instance using methods of `WebDriverBy` class:
 
 * Css selector - `WebDriverBy::cssSelector('h1.foo > small')`
@@ -15,11 +17,11 @@ To use the locator, you must create its instance using methods of `WebDriverBy` 
 * Link text - `WebDriverBy::linkText('Sign in here')`
 * Partial link text - `WebDriverBy::partialLinkText('Sign in')`
 
-For complete documentation methods annotations or [API documentation](https://facebook.github.io/php-webdriver/latest/Facebook/WebDriver/WebDriverBy.html).
+For complete documentation see methods annotations or [API documentation](https://facebook.github.io/php-webdriver/latest/Facebook/WebDriver/WebDriverBy.html).
 
-## Finding single element
+## Locating single element
 
-To find single element, use `findElement()` method and pass it the `WebDriverBy` instance.
+To locate a single element, use `findElement()` method and pass it the `WebDriverBy` instance.
 
 ```php
 $element = $driver->findElement(WebDriverBy::cssSelector('div.header'));
@@ -30,11 +32,11 @@ $headerText = $element->getText();
 
 If there are multiple elements matching the selector, only the first one is returned.
 
-If there is none element matching, an exception will be thrown (eg. `NoSuchElementException`).
+If there is none element matching, **an exception will be thrown** (`NoSuchElementException`).
 
-## Finding multiple elements
+## Locating multiple elements
 
-To find multiple elements, use `findElements()` method and pass it the `WebDriverBy` instance.
+To locate multiple elements, use `findElements()` method and pass it the `WebDriverBy` instance.
 
 ```php
 $elements = $driver->findElements(WebDriverBy::cssSelector('ul.foo > li'));
@@ -66,4 +68,4 @@ $elements = $driver->wait()->until(
 
 Similarly behaves also methods conditions `visibilityOfElementLocated`, `visibilityOf`, `stalenessOf` and `elementToBeClickable`.
  
-See page [HowTo Wait](https://github.com/facebook/php-webdriver/wiki/HowTo-Wait) for comprehensive information about waiting for elements or other conditions./
+See page [HowTo Wait](https://github.com/facebook/php-webdriver/wiki/HowTo-Wait) for comprehensive information about waiting for elements or other conditions.
