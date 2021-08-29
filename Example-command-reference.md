@@ -1,41 +1,75 @@
 # Example command reference
-## Overview
-Here is my attempt at helping others learn to use this binding. Others out there who are more experienced with this PHP binding, please add to this page as you get to it please.
 
-## Working with elements
-**NOTE:** some examples below may be done shorthand, in single line chained calls from the session object, though if we wanted to perform several actions on the same element, we could save the WebDriverElement into a variable and then make subsequent calls from that element.
+This is a list of most-used php-webdriver commands.
 
-### Getting text of an element
+**NOTE:** examples below are done shorthand, with an instance of WebDriver in `$driver` variable.
+
+To see a full scenario, have a look at [example.php](https://github.com/php-webdriver/php-webdriver/blob/main/example.php).
+
+## Open a webpage
 ```php
-$result = $driver->findElement(WebDriverBy::id('signin'))->getText();
+$result = $driver->get('https://www.google.com/');
 ```
 
-### Triggering mouseover event (hover)
+## Working with elements
+
+### Get text of an element
+```php
+$result = $driver->findElement(WebDriverBy::id('sign-in'))->getText();
+```
+
+### Get attribute of an element
+As an "attribute" is considered what is declared in the HTML markup of the element. To get the value
+of "property" (like `innerHTML`), see ["Get property of an element"](#get-property-of-an-element)
+method below.
+
+```php
+$title = $driver->findElement(WebDriverBy::id('sign-in'))->getAttribute('title');
+```
+
+### Get value of an input/textarea element
+```php
+$inputElement = $driver->findElement(WebDriverBy::id('username'));
+$value = $inputElement->getAttribute('value');
+```
+
+### Get property of an element
+To read an IDL ("Interface Description Language") value of "JavaScript" property of an element
+(for example `innerHTML`, `childElementCount` etc.).
+See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element#properties) for list of
+available element properties.
+
+```php
+$title = $driver->findElement(WebDriverBy::id('sign-in'))->getDomProperty('innerHTML');
+```
+
+### Click an element (link, checkbox, etc.)
+```php
+$driver->findElement(WebDriverBy::id('sign-in'))->click();
+```
+
+### Type into text field (input, textarea...)
+
+```php
+$driver->findElement(WebDriverBy::id('element id'))->sendKeys('I want to send this');
+```
+
+### Clear the existing value in text field
+
+If a text field already has a non-empty value and you want to update that field, here's how to clear the existing value:
+
+```php
+$driver->findElement(WebDriverBy::id('element id'))->clear();
+```
+This also works for editable divs.
+
+### Trigger mouseover event (hover)
 ```php
 $element = $driver->findElement(WebDriverBy::id('some_id'));
 $driver->getMouse()->mouseMove($element->getCoordinates());
 ```
 
-### Clicking an element (link, checkbox, etc.)
-```php
-$driver->findElement(WebDriverBy::id('signin'))->click();
-```
-
-### Typing into text field
-```php
-$driver->findElement(WebDriverBy::id("element id"))->sendKeys("I want to send this");
-```
-
-### How to clear the existing value in text field
-
-If a text field already has a non-empty value and you want to update that field, here's how to clear the existing value:
-
-```php
-$driver->findElement(WebDriverBy::id("element id"))->clear();
-```
-This also works for editable divs.
-
-### How to check if an element is visible
+### Check if an element is visible
 
 ```php
 $element = $driver->findElement(WebDriverBy::id('element id'));
@@ -43,14 +77,6 @@ if ($element->isDisplayed()) {
     // do something...
 }
 ```
-
-### How to reload the page
-
-```php
-$driver->navigate()->refresh();
-```
-
-More methods related to navigation can be found in [WebDriverNavigation](https://github.com/php-webdriver/php-webdriver/blob/main/lib/WebDriverNavigation.php) class.
 
 ### Interacting with special form elements (`<select>`, checkboxes, radio buttons)
 
@@ -74,6 +100,33 @@ $select->selectByVisiblePartialText('UK');
 ```
 
 See wiki page [Select, checkboxes, radio-buttons](https://github.com/php-webdriver/php-webdriver/wiki/Select,-checkboxes,-radio-buttons) for more details and examples.
+
+### Submit a form
+
+Form could be submitted either by calling `submit()` method on the form element, on any of the form's input
+elements or it could be triggered by clicking (using `click()`) on a submit button.
+
+```html
+<form id="myForm" method="post">
+    <input type="text" name="query">
+    <input type="submit" name="submit" value="Submit">
+</form>
+```
+
+```php
+$driver->findElement(WebDriverBy::id('myForm'))
+    ->submit(); // submit event called on the whole form
+```
+
+```php
+$driver->findElement(WebDriverBy::name('query'))
+    ->submit(); // submit event could be called on any of the form elements
+```
+
+```php
+$driver->findElement(WebDriverBy::name('submit'))
+    ->click(); // submit triggered using a click on submit button
+```
 
 ## Alerts, confirmations and prompts
 
@@ -101,6 +154,22 @@ $driver->switchTo()->alert()->accept(); // submit
 
 $driver->switchTo()->alert()->dismiss(); // dismiss
 ```
+
+## Page navigation
+
+### Reload the page
+
+```php
+$driver->navigate()->refresh();
+```
+
+### Go to previous page
+
+```php
+$driver->navigate()->back();
+```
+
+More methods related to navigation can be found in [WebDriverNavigation](https://github.com/php-webdriver/php-webdriver/blob/main/lib/WebDriverNavigation.php) class.
 
 ## Windows, tabs, frames, iframes
 
@@ -217,18 +286,6 @@ $scriptResult = $session->executeAsyncScript('
 ');
 
 // $scriptResult now contains the returned text
-```
-
-### Get attribute of an element
-```php
-$title = $driver->findElement(WebDriverBy::id('signin'))->getAttribute('title');
-```
-
-### Get value of an input element
-
-```php
-$inputElement = $driver->findElement(WebDriverBy::id('username'))
-$value = $inputElement->getAttribute('value');
 ```
 
 ## Screenshots
