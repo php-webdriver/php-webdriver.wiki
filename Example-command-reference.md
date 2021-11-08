@@ -88,6 +88,19 @@ if ($element->isDisplayed()) {
 }
 ```
 
+### Check if selectable element (checkbox, radio, option...) is selected
+
+This operation only makes sense on input elements of the checkbox and radio-button states, or on `<option>` elements.
+
+```php
+$checkboxElement = $driver->findElement(WebDriverBy::id('myCheckbox'));
+if ($checkboxElement->isSelected()) {
+    // ...
+}
+```
+
+You can use helper classes to simplify interaction with this kind of form elements - see below.
+
 ### Interacting with special form elements (`<select>`, checkboxes, radio buttons)
 
 Php-webdriver contain helper classes to simplify interaction with these form elements.
