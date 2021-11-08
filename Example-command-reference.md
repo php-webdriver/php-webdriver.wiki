@@ -37,10 +37,8 @@ method below.
 
 ```php
 $title = $driver->findElement(WebDriverBy::id('sign-in'))->getAttribute('title');
-```
 
-### Get value of an input/textarea element
-```php
+// Get value of an input/textarea element
 $inputElement = $driver->findElement(WebDriverBy::id('username'));
 $value = $inputElement->getAttribute('value');
 ```
