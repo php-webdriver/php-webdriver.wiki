@@ -1,4 +1,4 @@
-This page is work-in-progress part of [#469](https://github.com/facebook/php-webdriver/issues/469) - it is supposed to summarize differences between legacy [JsonWireProtocol](https://github.com/SeleniumHQ/selenium/wiki/JsonWireProtocol) and new [W3C WebDriver](https://w3c.github.io/webdriver/webdriver-spec.html).
+This page is work-in-progress part of [#469](https://github.com/php-webdriver/php-webdriver/issues/469) - it is supposed to summarize differences between legacy [JsonWireProtocol](https://github.com/SeleniumHQ/selenium/wiki/JsonWireProtocol) and new [W3C WebDriver](https://w3c.github.io/webdriver/webdriver-spec.html).
 
 # Endpoints
 | Command | JsonWireProtocol<br>Method | JsonWireProtocol<br>URI Template | W3C WebDriver<br>Method | W3C WebDriver<br>URI Template |

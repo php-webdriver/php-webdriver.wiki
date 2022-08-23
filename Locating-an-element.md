@@ -68,4 +68,4 @@ $elements = $driver->wait()->until(
 
 Similarly behaves also methods conditions `visibilityOfElementLocated`, `visibilityOf`, `stalenessOf` and `elementToBeClickable`.
  
-See page [HowTo Wait](https://github.com/facebook/php-webdriver/wiki/HowTo-Wait) for comprehensive information about waiting for elements or other conditions.
+See page [HowTo Wait](https://github.com/php-webdriver/php-webdriver/wiki/HowTo-Wait) for comprehensive information about waiting for elements or other conditions.
