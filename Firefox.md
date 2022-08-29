@@ -131,15 +131,19 @@ $firefoxOptions->setOption('binary', '/home/user/Downloads/firefox-esr');
 
 Another option how to adjust Firefox behavior is to use custom profile. This profile is transferred to the target machine where Firefox runs.
 
-Firefox Profile could be used to start Firefox with installed extensions, however, this feature is not yet implemented
-(see pull request [#596](https://github.com/php-webdriver/php-webdriver/pull/596)).
+Custom Firefox Profile could be used for example to start Firefox with installed extensions, custom certificates etc.
+However, for setting custom preferences we recommend using the `setPreference()` method on `FirefoxOptions` instead.
 
 ### Create an instance of FirefoxProfile
 
 ```php
 $profile = new FirefoxProfile();
-$profile->addExtension('...');
-$profile->setPreference('...', '...');
+```
+
+### Add custom extension
+
+```php
+$profile->addExtension('path/to/FirefoxExtension.xpi');
 ```
 
 ### Start Firefox with the profile
@@ -154,7 +158,7 @@ $capabilities->setCapability(FirefoxOptions::CAPABILITY, $firefoxOptions);
 $driver = RemoteWebDriver::create('http://localhost:4444', $capabilities);
 ```
 
-The same is also possible using legacy `FirefoxDriver::PROFILE` capability:
+The same is also possible using deprecated `FirefoxDriver::PROFILE` capability:
 ```php
 $capabilities = DesiredCapabilities::firefox();
 $capabilities->setCapability(FirefoxDriver::PROFILE, $profile);
