@@ -122,12 +122,12 @@ $chromeOptions->addArguments(['--headless']);
 
 #### Start with predefined window size
 ```php
-$chromeOptions->addArguments(['window-size=1024,768']);
+$chromeOptions->addArguments(['--window-size=1024,768']);
 ```
 
 #### Start maximized
 ```php
-$chromeOptions->addArguments(['start-maximized']);
+$chromeOptions->addArguments(['--start-maximized']);
 ```
 
 ### Start with extension
@@ -152,6 +152,7 @@ See [ChromeDriver documentation](https://chromedriver.chromium.org/capabilities#
 
 ```php
 // Set profile preferences
+// Please note most `prefs` are not supported with Chrome in headless mode, see https://bugs.chromium.org/p/chromium/issues/detail?id=775911
 $chromeOptions->setExperimentalOption(
     'prefs', 
     ['enable_referrers' => false, 'intl.accept_languages' => 'cs,cs-CZ,en']
