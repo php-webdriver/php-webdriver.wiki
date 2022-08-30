@@ -150,7 +150,7 @@ $profile->addExtension('path/to/FirefoxExtension.xpi');
 
 ```php
 $firefoxOptions = new FirefoxOptions();
-$firefoxOptions->setPreference('profile', $profile->encode());
+$firefoxOptions->setOption('profile', $profile->encode());
 
 $capabilities = DesiredCapabilities::firefox();
 $capabilities->setCapability(FirefoxOptions::CAPABILITY, $firefoxOptions);
