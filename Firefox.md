@@ -150,18 +150,10 @@ $profile->addExtension('path/to/FirefoxExtension.xpi');
 
 ```php
 $firefoxOptions = new FirefoxOptions();
-$firefoxOptions->setOption('profile', $profile->encode());
+$firefoxOptions->setProfile($profile);
 
 $capabilities = DesiredCapabilities::firefox();
 $capabilities->setCapability(FirefoxOptions::CAPABILITY, $firefoxOptions);
-
-$driver = RemoteWebDriver::create('http://localhost:4444', $capabilities);
-```
-
-The same is also possible using deprecated `FirefoxDriver::PROFILE` capability:
-```php
-$capabilities = DesiredCapabilities::firefox();
-$capabilities->setCapability(FirefoxDriver::PROFILE, $profile);
 
 $driver = RemoteWebDriver::create('http://localhost:4444', $capabilities);
 ```
