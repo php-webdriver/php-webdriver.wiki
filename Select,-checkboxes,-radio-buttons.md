@@ -1,5 +1,8 @@
 Php-webdriver provides helper classes to simplify interaction with `<select>`, `<input type="checkbox">` and `<input type="radio">` elements.
 
+If you'd like to learn about basic form interactions first, see
+[Example command reference](https://github.com/php-webdriver/php-webdriver/wiki/Example-command-reference#forms).
+
 ## Select (`WebDriverSelect` helper class)
 
 Consider following `<select>` tag, with "English" option preselected.

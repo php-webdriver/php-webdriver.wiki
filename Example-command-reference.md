@@ -58,21 +58,6 @@ $title = $driver->findElement(WebDriverBy::id('sign-in'))->getDomProperty('inner
 $driver->findElement(WebDriverBy::id('sign-in'))->click();
 ```
 
-### Type into text field (input, textarea...)
-
-```php
-$driver->findElement(WebDriverBy::id('element id'))->sendKeys('I want to type this');
-```
-
-### Clear the existing value in text field
-
-If a text field already has a non-empty value and you want to update that field, here's how to clear the existing value:
-
-```php
-$driver->findElement(WebDriverBy::id('element id'))->clear();
-```
-This also works for editable divs.
-
 ### Trigger mouseover event (hover)
 ```php
 $element = $driver->findElement(WebDriverBy::id('some_id'));
@@ -86,6 +71,43 @@ $element = $driver->findElement(WebDriverBy::id('element id'));
 if ($element->isDisplayed()) {
     // do something...
 }
+```
+
+## Shadow DOM
+
+[Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) is essential part of Web Components,
+as it encapsulates and isolates the component DOM and styles. This component isolation however mean one cannot access
+elements which are encapsulated in shadow DOM of a component with usual `$driver->findElement()` or `$driver->findElements()` methods.
+
+To access these elements, php-webdriver provides specific methods:
+
+```php
+// consider having web component <custom-element>...</custom-element> with its inner DOM like <input>
+
+// first, locate the element of the Web Component, which is part of the standard DOM
+$element = $this->driver->findElement(WebDriverBy::cssSelector('custom-element'));
+
+// get element's shadow, which is the base for accessing encapsulated elements
+$shadowRoot = $element->getShadowRoot();
+
+// ShadowDom instance now provide findElement() and findElements() methods, which will target only elements inside this Shadow DOM
+$elementInShadow = $shadowRoot->findElement(WebDriverBy::cssSelector('input'));
+```
+
+## Forms
+
+### Type into text field (input, textarea...)
+
+```php
+$driver->findElement(WebDriverBy::id('element id'))->sendKeys('I want to type this');
+```
+
+### Clear the existing value in text field
+
+If a text field already has a non-empty value and you want to update that field, here's how to clear the existing value:
+
+```php
+$driver->findElement(WebDriverBy::id('element id'))->clear();
 ```
 
 ### Check if selectable element (checkbox, radio, option...) is selected
@@ -103,7 +125,14 @@ You can use helper classes to simplify interaction with this kind of form elemen
 
 ### Interacting with special form elements (`<select>`, checkboxes, radio buttons)
 
-Php-webdriver contain helper classes to simplify interaction with these form elements.
+For simple operations, like checking single checkbox, you can use `click()` method:
+
+```php
+$driver->findElement(WebDriverBy::id('terms_agree'))->click();
+```
+
+However, to simplify more complex tasks, like selecting one of many options, getting selected options etc.,
+php-webdriver contains helper classes:
 
 ```php
 $selectElement = $driver->findElement(WebDriverBy::name('language-select'));
@@ -120,6 +149,8 @@ $select->selectByValue('fr');
 $select->selectByIndex(1);
 $select->selectByVisibleText('Czech');
 $select->selectByVisiblePartialText('UK');
+
+// ...
 ```
 
 See wiki page [Select, checkboxes, radio-buttons](https://github.com/php-webdriver/php-webdriver/wiki/Select,-checkboxes,-radio-buttons) for more details and examples.
