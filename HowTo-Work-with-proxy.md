@@ -13,6 +13,7 @@ $capabilities = new DesiredCapabilities(
             'proxyType' => 'manual',
             'httpProxy' => $proxyUrl,
             'sslProxy' => $proxyUrl,
+            'noProxy' => ['google.com'],
     ],
 ]);
 $driver = RemoteWebDriver::create($seleniumServerUrl, $capabilities);
