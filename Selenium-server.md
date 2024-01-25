@@ -6,9 +6,8 @@ among one or multiple nodes.
 
 ### Download
 
-To run the standalone server, download `selenium-server-standalone-3.#.jar` (version 3.x) or selenium-server-#.jar (version 4.x). Latest version is available on the official [Selenium download page](https://www.selenium.dev/downloads/), all releases are available [in storage archive](http://selenium-release.storage.googleapis.com/index.html). 
+To run the standalone server, download `selenium-server-4.X.Y.jar`. The latest version is available on the official [Selenium download page](https://www.selenium.dev/downloads/) or in [GitHub releases](https://github.com/SeleniumHQ/selenium/releases). 
 
-Also note you must have Java 8+ installed on the system.
 
 ### Start the server
 Run from command line terminal (replace # with server version).
@@ -42,7 +41,6 @@ Selenium server could also be started inside Docker container with browser and b
 After your selenium server is up and running (either by running the jar file or in Docker), you can start to initiate the browser of your choice from your script:
 
 ```php
-$host = 'http://localhost:4444/wd/hub'; // for selenium server version 2.x or 3.x
 $host = 'http://localhost:4444'; // for selenium server version 4.x
 
 $desiredCapabilities = DesiredCapabilities::chrome(); // or DesiredCapabilities::firefox(); etcv.
