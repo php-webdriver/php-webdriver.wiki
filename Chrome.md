@@ -122,12 +122,14 @@ $chromeOptions->addArguments(['--headless']);
 
 #### Start with predefined window size
 
-Since Chromedriver 139:
+Since Chromedriver 139 in headless mode use:
 ```php
-$chromeOptions->addArguments(['--screen-info={1024,768}]);
+$chromeOptions->addArguments(['--screen-info={1024x768}']);
 ```
+See [Chromium docs](https://chromium.googlesource.com/chromium/src/+/main/components/headless/screen_info/README.md) for more information.
 
-For older Chromedriver versions:
+
+For non-headles Chromedriver:
 
 ```php
 $chromeOptions->addArguments(['--window-size=1024,768']);
